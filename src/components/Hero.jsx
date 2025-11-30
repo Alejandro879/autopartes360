@@ -151,7 +151,7 @@ const Hero = () => {
                     </div>
                     <motion.a
                       className='block w-full'
-                      href={`https://wa.me/1234567890?text=Estoy%20interesado%20en%20el%20producto%20${encodeURIComponent(banner.productName)}`}
+                      href={`https://wa.me/56956409527?text=Estoy%20interesado%20en%20el%20producto%20${encodeURIComponent(banner.productName)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.02 }}

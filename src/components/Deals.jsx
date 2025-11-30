@@ -105,7 +105,7 @@ const Deals = () => {
               </div>
               <motion.a
                 className='block w-full'
-                href="https://wa.me/1234567890?text=Estoy%20interesado%20en%20el%20Sistema%20de%20Frenos%20Completo"
+                href="https://wa.me/56956409527?text=Estoy%20interesado%20en%20el%20Sistema%20de%20Frenos%20Completo"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}
@@ -167,7 +167,7 @@ const Deals = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">Contactar</a>
+                <a href="https://wa.me/56956409527" target="_blank" rel="noopener noreferrer">Contactar</a>
               </motion.button>
             </motion.div>
           </motion.div>

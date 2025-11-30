@@ -118,24 +118,6 @@ const Footer = () => {
               </motion.a>
             </div>
 
-            {/* Newsletter */}
-            <div>
-              <h5 className="text-sm font-semibold mb-2">Newsletter</h5>
-              <div className="flex gap-2 flex-col sm:flex-row">
-                <input
-                  type="email"
-                  placeholder="Tu email"
-                  className="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm"
-                />
-                <motion.button
-                  className="bg-primary hover:bg-red-600 px-4 py-2 rounded-lg transition-colors text-sm font-semibold whitespace-nowrap"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Enviar
-                </motion.button>
-              </div>
-            </div>
           </motion.div>
         </div>
 

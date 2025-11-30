@@ -150,7 +150,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <a href="https://wa.me/56912345678" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <a href="https://wa.me/56956409527" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <Phone size={18} />
                 <span className="hidden md:inline">Contacto</span>
               </a>
