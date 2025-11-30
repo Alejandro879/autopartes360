@@ -5,52 +5,52 @@ const Categories = forwardRef((props, ref) => {
   const categories = [
     {
       name: 'Filtros',
-      iconurl: '/repuestos/filtro.png',
+      iconurl: 'repuestos/filtro.png',
       color: 'bg-blue-50',
     },
     {
       name: 'Frenos',
-      iconurl: '/repuestos/freno.png',
+      iconurl: 'repuestos/freno.png',
       color: 'bg-red-50',
     },
     {
       name: 'Amortiguadores',
-      iconurl: '/repuestos/amortiguadores.png',
+      iconurl: 'repuestos/amortiguadores.png',
       color: 'bg-purple-50',
     },
     {
       name: 'Lubricantes',
-      iconurl: '/repuestos/aceite.png',
+      iconurl: 'repuestos/aceite.png',
       color: 'bg-yellow-50',
     },
     {
       name: 'Baterías',
-      iconurl: '/repuestos/baterias.png',
+      iconurl: 'repuestos/baterias.png',
       color: 'bg-green-50',
     },
     {
       name: 'Transmisión',
-      iconurl: '/repuestos/trasmision.avif',
+      iconurl: 'repuestos/trasmision.avif',
       color: 'bg-orange-50',
     },
     {
       name: 'Iluminación',
-      iconurl: '/repuestos/iluminacion.png',
+      iconurl: 'repuestos/iluminacion.png',
       color: 'bg-pink-50',
     },
     {
       name: 'Accesorios',
-      iconurl: '/repuestos/accesorio.png',
+      iconurl: 'repuestos/accesorio.png',
       color: 'bg-indigo-50',
     },
     {
       name: 'Neumáticos',
-      iconurl: '/repuestos/neumaticos.png',
+      iconurl: 'repuestos/neumaticos.png',
       color: 'bg-gray-50',
     },
     {
       name: 'Motor',
-      iconurl: '/repuestos/motor.webp',
+      iconurl: 'repuestos/motor.webp',
       color: 'bg-teal-50',
     },
   ];

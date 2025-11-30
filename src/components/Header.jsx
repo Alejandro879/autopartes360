@@ -61,7 +61,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
         <div className="flex items-center justify-between gap-2 md:gap-8">
           {/* Logo */}
           <motion.img
-            src="/logo.png"
+            src="logo.png"
             alt="Autopartes360 Logo"
             className=" md:w-32 w-24 object-contain cursor-pointer"
             whileHover={{ scale: 1.05 }}
