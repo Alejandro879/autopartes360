@@ -1,0 +1,28 @@
+# robots.txt para autopartes360.cl
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://autopartes360.cl/sitemap.xml
+
+# Archivos y directorios permitidos
+Allow: /src/
+Allow: /public/
+
+# Optimización de rastreo
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# Crawl-delay para bots menos prioritarios
+User-agent: *
+Crawl-delay: 1

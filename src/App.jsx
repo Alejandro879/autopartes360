@@ -1,4 +1,6 @@
 import React, { useState, useRef } from 'react';
+import { HelmetProvider } from 'react-helmet-async';
+import SEO from './components/SEO';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import SearchByVehicle from './components/SearchByVehicle';
@@ -97,30 +99,35 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header
-        products={products}
-        onProductSelect={(product) => {
-          setSelectedBrand(product.brand);
-          setSearchTerm('');
-          productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-        onCategoriesClick={handleCategoriesClick}
-        onBrandClick={handleBrandClick}
-      />
-      <Hero />
-      <SearchByVehicle />
-      <Categories ref={categoriesRef} />
-      <FeaturedProducts
-        ref={productsRef}
-        products={products}
-        searchTerm={searchTerm}
-        selectedBrand={selectedBrand}
-        onBrandChange={setSelectedBrand}
-      />
-      <Deals />
-      <Footer />
-    </div>
+    <HelmetProvider>
+      <SEO />
+      <div className="min-h-screen bg-white">
+        <Header
+          products={products}
+          onProductSelect={(product) => {
+            setSelectedBrand(product.brand);
+            setSearchTerm('');
+            productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          onCategoriesClick={handleCategoriesClick}
+          onBrandClick={handleBrandClick}
+        />
+        <main>
+          <Hero />
+          <SearchByVehicle />
+          <Categories ref={categoriesRef} />
+          <FeaturedProducts
+            ref={productsRef}
+            products={products}
+            searchTerm={searchTerm}
+            selectedBrand={selectedBrand}
+            onBrandChange={setSelectedBrand}
+          />
+          <Deals />
+        </main>
+        <Footer />
+      </div>
+    </HelmetProvider>
   );
 }
 

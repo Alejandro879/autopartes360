@@ -1,0 +1,24 @@
+{
+  "name": "Autopartes360",
+  "short_name": "AP360",
+  "description": "Tienda online de repuestos automotrices en Chile",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#E53935",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["shopping", "automotive"],
+  "lang": "es-CL"
+}

@@ -43,7 +43,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
   };
 
   return (
-    <header className="bg-white shadow-sm relative top-0 left-0 right-0 z-50">
+    <header className="bg-white shadow-sm relative top-0 left-0 right-0 z-50" role="banner">
       {/* Barra superior - Oculta en móvil */}
       <div className="bg-gray-100 border-b border-gray-200  md:block">
         <div className="container mx-auto px-4 py-2">
@@ -72,14 +72,15 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
           <div className="md:flex flex-1 max-w-2xl hidden" ref={searchRef}>
             <div className="relative w-full" id="desktop-search-container">
               <input
-                type="text"
+                type="search"
                 placeholder="Buscar repuestos..."
                 value={searchInput}
                 onChange={handleSearchChange}
                 onFocus={() => searchInput.length > 0 && setShowResults(true)}
                 className="w-full px-4 py-2.5 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                aria-label="Buscar repuestos automotrices"
               />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} aria-hidden="true" />
 
               {/* Resultados de búsqueda */}
               <AnimatePresence>
@@ -141,6 +142,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
               className="hidden md:block relative hover:text-primary transition-colors"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
+              aria-label="Lista de deseos"
             >
               <Heart size={24} />
             </motion.button>
@@ -148,6 +150,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
             <motion.button
               className="bg-green-500 hover:bg-green-600 text-white px-3 py-2 md:px-4 md:py-2.5 rounded-lg flex items-center gap-2 transition-colors font-medium text-sm"
               whileHover={{ scale: 1.05 }}
+              aria-label="Contactar por WhatsApp"
               whileTap={{ scale: 0.95 }}
             >
               <a href="https://wa.me/56956409527" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
