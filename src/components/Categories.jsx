@@ -93,7 +93,14 @@ const Categories = forwardRef((props, ref) => {
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
-                  <img src={category.iconurl} alt={category.name} className="mx-auto w-10 h-10 md:w-12 md:h-12" />
+                  <img
+                    src={category.iconurl}
+                    alt={category.name}
+                    loading="lazy"
+                    width="48"
+                    height="48"
+                    className="mx-auto w-10 h-10 md:w-12 md:h-12"
+                  />
                 </motion.div>
                 <h3 className="text-gray-800 font-semibold text-xs md:text-sm">
                   {category.name}

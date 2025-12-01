@@ -41,6 +41,7 @@
     <meta name="twitter:image" content="https://autopartes360.cl/twitter-image.jpg" />
     
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -53,9 +54,15 @@
     <!-- Preconnect para mejorar performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
     
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+    
+    <!-- Preload recursos críticos -->
+    <link rel="preload" as="image" href="/repuestos/freno.png" type="image/png" />
     
     <!-- Schema.org para Google -->
     <script type="application/ld+json">
@@ -109,6 +116,15 @@
         "query-input": "required name=search_term_string"
       }
     }
+    </script>
+    
+    <!-- Google Analytics (G4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
     </script>
     
     <!-- Verificación de propiedad (agregar después de crear cuentas) -->

@@ -75,7 +75,7 @@ const Hero = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6 }}
                 >
-                  <motion.h2
+                  <motion.h1
                     className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ const Hero = () => {
                     <span className="text-primary">{banner.highlight}</span>
                     <br />
                     {banner.subtitle}
-                  </motion.h2>
+                  </motion.h1>
                   <motion.p
                     className="text-gray-300 text-base md:text-lg"
                     initial={{ opacity: 0 }}
@@ -130,6 +130,9 @@ const Hero = () => {
                       <motion.img
                         src={banner.image}
                         alt={banner.productName}
+                        loading="eager"
+                        width="400"
+                        height="300"
                         className="w-full h-48 md:h-64 object-contain"
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 300 }}

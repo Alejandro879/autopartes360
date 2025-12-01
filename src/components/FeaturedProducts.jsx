@@ -91,6 +91,9 @@ const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, onBr
                 <motion.img
                   src={product.image}
                   alt={product.name}
+                  loading="lazy"
+                  width="300"
+                  height="300"
                   className="w-full h-48 md:h-64 object-contain p-4 md:p-6"
                   whileHover={{ scale: 1.1 }}
                   transition={{ duration: 0.3 }}

@@ -78,6 +78,9 @@ const Deals = () => {
               <motion.img
                 src="repuestos/freno.png"
                 alt="Oferta destacada"
+                loading="lazy"
+                width="400"
+                height="300"
                 className="w-full h-48 md:h-64 object-contain rounded-lg"
                 whileHover={{ scale: 1.05, rotate: 2 }}
                 transition={{ type: "spring", stiffness: 300 }}
@@ -142,6 +145,9 @@ const Deals = () => {
                   <img
                     src={brand.image}
                     alt={brand.name}
+                    loading="lazy"
+                    width="200"
+                    height="100"
                     className="w-full md:h-24 h-16 md:h-16 object-contain"
                   />
                 </motion.div>
