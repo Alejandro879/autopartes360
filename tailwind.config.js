@@ -8,7 +8,7 @@ export default {
     extend: {
       colors: {
         primary: '#E53935',
-        dark: '#1a1a1a',
+        dark: '#000',
         light: '#f5f5f5',
       },
       fontFamily: {

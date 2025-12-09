@@ -8,7 +8,32 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
   const [showResults, setShowResults] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchRef = useRef(null);
-  const brands = ['CHERY', 'MG', 'FOTON', 'MAXUS', 'CHANGAN', 'CHEVROLET'];
+  const brands = [
+    {
+      name: 'CHEVROLET',
+      icon: 'marcas/negro/chevrolet.png'
+    },
+    {
+      name: 'CHERY',
+      icon: 'marcas/negro/chery.png'
+    },
+    {
+      name: 'MG',
+      icon: 'marcas/negro/mg.png'
+    },
+    {
+      name: 'MAXUS',
+      icon: 'marcas/negro/maxus.png'
+    },
+    {
+      name: 'Changan',
+      icon: 'marcas/negro/changan.png'
+    },
+    {
+      name: 'FOTON',
+      icon: 'marcas/negro/foton.png'
+    },
+  ];
 
   // Filtrar productos basado en el término de búsqueda
   const filteredResults = searchInput.length > 0
@@ -273,21 +298,23 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
             <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2 md:gap-3 max-w-5xl mx-auto">
               {brands.map((brand, index) => (
                 <motion.button
-                  key={brand}
+                  key={brand.name}
                   onClick={() => {
                     onBrandClick(brand);
                     setMobileMenuOpen(false);
                   }}
-                  className="group relative bg-white hover:bg-primary border border-gray-200 hover:border-primary rounded-lg py-2 md:py-3 px-2 transition-all duration-300"
+                  className="group relative bg-white hover:bg-gray-50 border border-gray-200 hover:border-primary rounded-lg py-3 md:py-4 px-2 transition-all duration-300"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <span className="text-gray-800 group-hover:text-white font-bold text-xs md:text-sm transition-colors">
-                    {brand}
-                  </span>
+                  <img
+                    src={brand.icon}
+                    alt={brand.name}
+                    className="w-full h-[120px]   object-contain"
+                  />
                 </motion.button>
               ))}
             </div>

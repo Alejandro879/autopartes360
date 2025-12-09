@@ -6,52 +6,52 @@ const Categories = forwardRef((props, ref) => {
     {
       name: 'Filtros',
       iconurl: 'repuestos/filtro.png',
-      color: 'bg-blue-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Frenos',
       iconurl: 'repuestos/freno.png',
-      color: 'bg-red-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Amortiguadores',
       iconurl: 'repuestos/amortiguadores.png',
-      color: 'bg-purple-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Lubricantes',
       iconurl: 'repuestos/aceite.png',
-      color: 'bg-yellow-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Baterías',
       iconurl: 'repuestos/baterias.png',
-      color: 'bg-green-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Transmisión',
       iconurl: 'repuestos/trasmision.avif',
-      color: 'bg-orange-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Iluminación',
       iconurl: 'repuestos/iluminacion.png',
-      color: 'bg-pink-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Accesorios',
       iconurl: 'repuestos/accesorio.png',
-      color: 'bg-indigo-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Neumáticos',
       iconurl: 'repuestos/neumaticos.png',
-      color: 'bg-gray-50',
+      color: 'bg-[#e51b20]',
     },
     {
       name: 'Motor',
       iconurl: 'repuestos/motor.webp',
-      color: 'bg-teal-50',
+      color: 'bg-[#e51b20]',
     },
   ];
 
@@ -59,7 +59,7 @@ const Categories = forwardRef((props, ref) => {
     <section ref={ref} className="bg-white py-12 md:py-16 px-4">
       <div className="container mx-auto">
         <motion.div
-          className="text-center mb-8 md:mb-12"
+          className="text-center mb-8 md:mb-12 "
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -77,7 +77,7 @@ const Categories = forwardRef((props, ref) => {
           {categories.map((category, index) => (
             <motion.div
               key={index}
-              className="group cursor-pointer"
+              className="group cursor-pointer border border-gray-200 rounded-xl p-1 md:p-2 bg-white hover:border-none transition-colors"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -85,7 +85,7 @@ const Categories = forwardRef((props, ref) => {
               whileHover={{ y: -5 }}
             >
               <motion.div
-                className={`${category.color} rounded-xl md:rounded-2xl p-4 md:p-8 text-center transition-all duration-300 hover:shadow-lg`}
+                className={` rounded-xl md:rounded-2xl p-4 md:p-8 text-center transition-all duration-300 hover:shadow-lg`}
                 whileHover={{ scale: 1.05 }}
               >
                 <motion.div

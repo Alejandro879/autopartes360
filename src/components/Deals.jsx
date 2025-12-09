@@ -4,16 +4,16 @@ import { motion } from 'framer-motion';
 
 const Deals = () => {
   const brandLogos = [
-    { name: 'CHERY', image: 'marcas/chery.png' },
-    { name: 'MG', image: 'marcas/mg.png' },
-    { name: 'FOTON', image: 'marcas/foton.png' },
-    { name: 'MAXUS', image: 'marcas/maxus.png' },
-    { name: 'CHANGAN', image: 'marcas/changan.png' },
-    { name: 'CHEVROLET', image: 'marcas/chevrolet.png' },
+    { name: 'CHEVROLET', image: 'marcas/negro/chevrolet.png' },
+    { name: 'CHERY', image: 'marcas/negro/chery.png' },
+    { name: 'MG', image: 'marcas/negro/mg.png' },
+    { name: 'MAXUS', image: 'marcas/negro/maxus.png' },
+    { name: 'CHANGAN', image: 'marcas/negro/changan.png' },
+    { name: 'FOTON', image: 'marcas/negro/foton.png' },
   ];
 
   return (
-    <section className="bg-gradient-to-br from-gray-900 to-gray-800 py-12 md:py-16 px-4">
+    <section className="bg-[#e51b20] py-12 md:py-16 px-4">
       <div className="container mx-auto">
         <motion.div
           className="text-center mb-8 md:mb-12"
@@ -148,34 +148,12 @@ const Deals = () => {
                     loading="lazy"
                     width="200"
                     height="100"
-                    className="w-full md:h-24 h-16 md:h-16 object-contain"
+                    className="w-full md:h-24 h-16 md:h-[9rem] object-contain"
                   />
                 </motion.div>
               ))}
             </div>
 
-            <motion.div
-              className="mt-6 md:mt-8 bg-gradient-to-r from-primary to-red-600 rounded-xl p-6 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              whileHover={{ scale: 1.02 }}
-            >
-              <h4 className="text-white text-lg md:text-xl font-bold mb-2">
-                ¿No encuentras tu marca?
-              </h4>
-              <p className="text-white opacity-90 mb-4 text-sm md:text-base">
-                Contáctanos y te ayudaremos a encontrar el repuesto perfecto
-              </p>
-              <motion.button
-                className="bg-white text-primary px-6 md:px-8 py-2.5 md:py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-sm md:text-base"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <a href="https://wa.me/56956409527" target="_blank" rel="noopener noreferrer">Contactar</a>
-              </motion.button>
-            </motion.div>
           </motion.div>
         </div>
       </div>

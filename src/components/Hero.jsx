@@ -53,7 +53,7 @@ const Hero = () => {
   ];
 
   return (
-    <section className="bg-dark text-white py-8 md:py-16 px-4">
+    <section className="bg-[#e51b20] text-white py-8 md:py-16 px-4">
       <div className="container mx-auto">
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
@@ -96,7 +96,7 @@ const Hero = () => {
                     {banner.description}
                   </motion.p>
                   <motion.button
-                    className="bg-primary hover:bg-red-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-lg text-base md:text-lg font-semibold transition-colors inline-flex items-center gap-2 mx-auto lg:mx-0"
+                    className="bg-white hover:bg-black hover:text-white text-black px-6 md:px-8 py-3 md:py-4 rounded-lg text-base md:text-lg font-semibold transition-colors inline-flex items-center gap-2 mx-auto lg:mx-0"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.6 }}
@@ -160,7 +160,7 @@ const Hero = () => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
-                      <button className="w-full bg-dark hover:bg-gray-800 text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
+                      <button className="w-full bg-[#e51b20] hover:bg-dark text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
                         Agregar al Carrito
                       </button>
                     </motion.a>
