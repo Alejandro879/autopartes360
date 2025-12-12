@@ -1,7 +1,8 @@
 import React, { forwardRef } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
-const Categories = forwardRef((props, ref) => {
+const Categories = forwardRef(({ onCategoryClick }, ref) => {
   const categories = [
     {
       name: 'Filtros',
@@ -77,6 +78,7 @@ const Categories = forwardRef((props, ref) => {
           {categories.map((category, index) => (
             <motion.div
               key={index}
+              onClick={() => onCategoryClick?.(category.name)}
               className="group cursor-pointer border border-gray-200 rounded-xl p-1 md:p-2 bg-white hover:border-none transition-colors"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

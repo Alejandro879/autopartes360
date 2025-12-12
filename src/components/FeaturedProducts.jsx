@@ -3,13 +3,19 @@ import { ShoppingCart } from 'lucide-react';
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
-const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, onBrandChange }, ref) => {
+const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, selectedCategory, onBrandChange, onCategoryChange }, ref) => {
   const brands = ['Todos', 'CHERY', 'MG', 'FOTON', 'MAXUS', 'CHANGAN', 'CHEVROLET'];
+  const categories = ['Todas', 'Filtros', 'Frenos', 'Amortiguadores', 'Lubricantes', 'Baterías', 'Transmisión', 'Iluminación', 'Accesorios', 'Neumáticos', 'Motor'];
 
   // Filtrar por marca
   let filteredProducts = selectedBrand === 'Todos'
     ? products
     : products.filter(p => p.brand === selectedBrand);
+
+  // Filtrar por categoría
+  if (selectedCategory && selectedCategory !== 'Todas') {
+    filteredProducts = filteredProducts.filter(p => p.category === selectedCategory);
+  }
 
   // Filtrar por término de búsqueda
   if (searchTerm && searchTerm.length > 0) {
@@ -38,7 +44,7 @@ const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, onBr
           </p>
 
           {/* Filtros por marca */}
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-4">
             {brands.map((brand, index) => (
               <motion.button
                 key={brand}
@@ -57,6 +63,27 @@ const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, onBr
               </motion.button>
             ))}
           </div>
+
+          {/* Filtros por categoría */}
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+            {categories.map((category, index) => (
+              <motion.button
+                key={category}
+                onClick={() => onCategoryChange(category)}
+                className={`px-3 md:px-4 py-1.5 md:py-2 rounded-full font-medium transition-all text-xs md:text-sm ${selectedCategory === category
+                  ? 'bg-[#e51b20] text-white shadow-md'
+                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.05 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {category}
+              </motion.button>
+            ))}
+          </div>
         </motion.div>
 
         {/* Mensaje si no hay resultados */}
@@ -70,6 +97,7 @@ const FeaturedProducts = forwardRef(({ products, searchTerm, selectedBrand, onBr
               No se encontraron productos
               {searchTerm && ` para "${searchTerm}"`}
               {selectedBrand !== 'Todos' && ` en la marca ${selectedBrand}`}
+              {selectedCategory !== 'Todas' && ` en la categoría ${selectedCategory}`}
             </p>
           </motion.div>
         )}

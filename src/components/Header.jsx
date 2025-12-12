@@ -300,7 +300,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
                 <motion.button
                   key={brand.name}
                   onClick={() => {
-                    onBrandClick(brand);
+                    onBrandClick(brand.name);
                     setMobileMenuOpen(false);
                   }}
                   className="group relative bg-white hover:bg-gray-50 border border-gray-200 hover:border-primary rounded-lg py-3 md:py-4 px-2 transition-all duration-300"
