@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('Todos');
+  const [selectedCategory, setSelectedCategory] = useState('Todas');
   const productsRef = useRef(null);
   const categoriesRef = useRef(null);
 
@@ -20,6 +21,7 @@ function App() {
       id: 1,
       name: 'Kit de Frenos Delanteros',
       brand: 'CHERY',
+      category: 'Frenos',
       price: 59990,
       oldPrice: 85990,
       image: 'repuestos/freno.png',
@@ -28,6 +30,7 @@ function App() {
       id: 2,
       name: 'Filtro de Aire Premium',
       brand: 'MG',
+      category: 'Filtros',
       price: 15990,
       oldPrice: 22990,
       image: 'repuestos/filtro.png',
@@ -36,6 +39,7 @@ function App() {
       id: 3,
       name: 'Amortiguador Trasero',
       brand: 'FOTON',
+      category: 'Amortiguadores',
       price: 89990,
       oldPrice: 120990,
       image: 'repuestos/amortiguadores.png',
@@ -44,6 +48,7 @@ function App() {
       id: 4,
       name: 'Aceite Motor Sintético 5W30',
       brand: 'MAXUS',
+      category: 'Lubricantes',
       price: 28990,
       oldPrice: 35990,
       image: 'repuestos/aceite.png',
@@ -52,6 +57,7 @@ function App() {
       id: 5,
       name: 'Batería 12V 75Ah',
       brand: 'CHANGAN',
+      category: 'Baterías',
       price: 95990,
       oldPrice: 125990,
       image: 'repuestos/baterias.png',
@@ -60,6 +66,7 @@ function App() {
       id: 6,
       name: 'Pastillas de Freno Cerámicas',
       brand: 'CHEVROLET',
+      category: 'Frenos',
       price: 42990,
       oldPrice: 59990,
       image: 'repuestos/freno.png',
@@ -68,6 +75,7 @@ function App() {
       id: 7,
       name: 'Correa de Distribución',
       brand: 'CHERY',
+      category: 'Transmisión',
       price: 35990,
       oldPrice: 48990,
       image: 'repuestos/correa.png',
@@ -76,6 +84,7 @@ function App() {
       id: 8,
       name: 'Bomba de Agua',
       brand: 'MG',
+      category: 'Motor',
       price: 55990,
       oldPrice: 75990,
       image: 'repuestos/bomba_agua.png',
@@ -98,6 +107,12 @@ function App() {
     productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handleCategoryClick = (category) => {
+    setSelectedCategory(category);
+    setSelectedBrand('Todos'); // Reset brand filter when selecting a category
+    productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <HelmetProvider>
       <SEO />
@@ -115,13 +130,15 @@ function App() {
         <main>
           <Hero />
           <SearchByVehicle />
-          <Categories ref={categoriesRef} />
+          <Categories ref={categoriesRef} onCategoryClick={handleCategoryClick} />
           <FeaturedProducts
             ref={productsRef}
             products={products}
             searchTerm={searchTerm}
             selectedBrand={selectedBrand}
+            selectedCategory={selectedCategory}
             onBrandChange={setSelectedBrand}
+            onCategoryChange={setSelectedCategory}
           />
           <Deals />
         </main>
