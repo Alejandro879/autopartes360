@@ -28,7 +28,8 @@ const FilterSidebar = ({
     activeFiltersCount = 0,
     isMobileOpen = false,
     onMobileClose,
-    priceRange = { min: 0, max: 500000 }
+    priceRange = { min: 0, max: 0 },
+    marcaFija = ''
 }) => {
     // Estado de secciones colapsables
     const [expandedSections, setExpandedSections] = useState({
@@ -52,7 +53,7 @@ const FilterSidebar = ({
 
     // Contenido del sidebar
     const sidebarContent = (
-        <div className="h-full flex flex-col bg-white">
+        <div className="h-full min-h-0 flex flex-col bg-white">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
@@ -79,6 +80,7 @@ const FilterSidebar = ({
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {/* Filtros de Vehículo */}
                 <VehicleFilter
+                    marcaFija={marcaFija}
                     filters={filters}
                     onFilterChange={onFilterChange}
                     isExpanded={expandedSections.vehicle}
@@ -130,7 +132,7 @@ const FilterSidebar = ({
     // Desktop: Sidebar fijo
     if (!isMobileOpen) {
         return (
-            <aside className="hidden lg:block w-80 h-[calc(100vh-200px)] sticky top-24 overflow-hidden rounded-lg shadow-lg border border-gray-200">
+            <aside className="hidden lg:flex flex-col w-72 shrink-0 max-h-[calc(100vh-2rem)] sticky top-4 overflow-hidden rounded-lg shadow-lg border border-gray-200">
                 {sidebarContent}
             </aside>
         );

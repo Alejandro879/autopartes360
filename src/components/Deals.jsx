@@ -4,16 +4,16 @@ import { motion } from 'framer-motion';
 
 const Deals = () => {
   const brandLogos = [
-    { name: 'CHEVROLET', image: 'marcas/negro/chevrolet.png' },
-    { name: 'CHERY', image: 'marcas/negro/chery.png' },
-    { name: 'MG', image: 'marcas/negro/mg.png' },
-    { name: 'MAXUS', image: 'marcas/negro/maxus.png' },
-    { name: 'CHANGAN', image: 'marcas/negro/changan.png' },
-    { name: 'FOTON', image: 'marcas/negro/foton.png' },
+    { name: 'CHEVROLET', image: '/marcas/negro/chevrolet.png' },
+    { name: 'CHERY', image: '/marcas/negro/chery.png' },
+    { name: 'MG', image: '/marcas/negro/mg.png' },
+    { name: 'MAXUS', image: '/marcas/negro/maxus.png' },
+    { name: 'CHANGAN', image: '/marcas/negro/changan.png' },
+    { name: 'FOTON', image: '/marcas/negro/foton.png' },
   ];
 
   return (
-    <section className="bg-[#e51b20] py-12 md:py-16 px-4">
+    <section className="bg-[#e51b20] py-12 md:py-16 px-4 overflow-hidden">
       <div className="container mx-auto">
         <motion.div
           className="text-center mb-8 md:mb-12"
@@ -76,7 +76,7 @@ const Deals = () => {
 
             <div className="mb-6">
               <motion.img
-                src="repuestos/freno.png"
+                src="/repuestos/freno.png"
                 alt="Oferta destacada"
                 loading="lazy"
                 width="400"

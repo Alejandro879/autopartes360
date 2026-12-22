@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/postbuild.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build && git add . && git commit -m 'Deploy to GitHub Pages' && git push origin main",
-    "seo-check": "echo Checking SEO files... && type public\\CNAME && type public\\sitemap.xml && type public\\robots.txt"
+    "seo-check": "echo Checking SEO files... && type public\\CNAME && type public\\sitemap.xml && type public\\robots.txt",
+    "importar": "node scripts/importar-productos.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.24",
@@ -33,6 +34,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "read-excel-file": "^9.3.32",
     "tailwindcss": "^3.4.18",
     "terser": "^5.44.1",
     "vite": "^7.2.4"

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
@@ -23,7 +22,7 @@ const Hero = () => {
       productBrand: 'Para CHERY, MG y más',
       oldPrice: 'CLP $85.990',
       newPrice: 'CLP $59.990',
-      image: 'repuestos/freno.png'
+      image: '/repuestos/freno.png'
     },
     {
       id: 2,
@@ -36,7 +35,7 @@ const Hero = () => {
       productBrand: 'Para FOTON, MAXUS',
       oldPrice: 'CLP $125.990',
       newPrice: 'CLP $75.990',
-      image: 'repuestos/amortiguadores.png'
+      image: '/repuestos/amortiguadores.png'
     },
     {
       id: 3,
@@ -49,7 +48,7 @@ const Hero = () => {
       productBrand: 'Para CHANGAN, CHEVROLET',
       oldPrice: 'CLP $45.990',
       newPrice: 'CLP $32.990',
-      image: 'repuestos/accesorio.png'
+      image: '/repuestos/accesorio.png'
     }
   ];
 
@@ -84,7 +83,7 @@ const Hero = () => {
                   >
                     {banner.title}
                     <br />
-                    <span className="text-primary">{banner.highlight}</span>
+                    <span className="text-white underline decoration-black decoration-4 underline-offset-8">{banner.highlight}</span>
                     <br />
                     {banner.subtitle}
                   </motion.h1>
@@ -96,7 +95,7 @@ const Hero = () => {
                   >
                     {banner.description}
                   </motion.p>
-                  <motion.button
+                  <Link to='/catalogo'><motion.span
                     className="bg-white hover:bg-black hover:text-white text-black px-6 md:px-8 py-3 md:py-4 rounded-lg text-base md:text-lg font-semibold transition-colors inline-flex items-center gap-2 mx-auto lg:mx-0"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -108,7 +107,7 @@ const Hero = () => {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                  </motion.button>
+                  </motion.span></Link>
                 </motion.div>
 
                 {/* Lado derecho - Tarjeta de producto destacado */}
@@ -162,7 +161,7 @@ const Hero = () => {
                       whileTap={{ scale: 0.98 }}
                     >
                       <button className="w-full bg-[#e51b20] hover:bg-dark text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
-                        Agregar al Carrito
+                        Consultar por WhatsApp
                       </button>
                     </motion.a>
                   </div>

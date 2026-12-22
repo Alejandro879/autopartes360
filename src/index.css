@@ -104,14 +104,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Mejora de rendimiento para animaciones */
-* {
-  -webkit-backface-visibility: hidden;
-  -moz-backface-visibility: hidden;
-  -webkit-transform: translate3d(0, 0, 0);
-  -moz-transform: translate3d(0, 0, 0);
-}
-
 /* Utilidad para truncar texto con line-clamp */
 @layer utilities {
   .line-clamp-2 {

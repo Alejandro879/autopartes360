@@ -1,50 +1,270 @@
 [
   {
-    "id": "frenos",
+    "name": "Filtros",
+    "total": 73
+  },
+  {
     "name": "Frenos",
-    "icon": "CircleDot",
-    "subcategories": ["Pastillas", "Discos", "Tambores", "Zapatas", "Cilindros", "Líquido de frenos"]
+    "total": 58
   },
   {
-    "id": "motor",
+    "name": "Correa",
+    "total": 36
+  },
+  {
+    "name": "Sensor",
+    "total": 32
+  },
+  {
+    "name": "Terminal",
+    "total": 27
+  },
+  {
+    "name": "Empaquetadura",
+    "total": 26
+  },
+  {
+    "name": "Bomba de agua",
+    "total": 24
+  },
+  {
+    "name": "Piolas",
+    "total": 24
+  },
+  {
+    "name": "Bandeja",
+    "total": 24
+  },
+  {
+    "name": "Amortiguador",
+    "total": 23
+  },
+  {
+    "name": "Neblinero",
+    "total": 23
+  },
+  {
+    "name": "Radiador",
+    "total": 23
+  },
+  {
+    "name": "Bieleta",
+    "total": 20
+  },
+  {
+    "name": "Embrague",
+    "total": 19
+  },
+  {
     "name": "Motor",
-    "icon": "Cog",
-    "subcategories": ["Filtros de aire", "Filtros de aceite", "Bujías", "Correas", "Bombas de agua", "Termostatos", "Empaques"]
+    "total": 18
   },
   {
-    "id": "suspension",
-    "name": "Suspensión",
-    "icon": "ArrowUpDown",
-    "subcategories": ["Amortiguadores", "Espirales", "Rótulas", "Terminales", "Bujes", "Barras estabilizadoras"]
+    "name": "Distribución",
+    "total": 18
   },
   {
-    "id": "electrico",
-    "name": "Eléctrico",
-    "icon": "Zap",
-    "subcategories": ["Baterías", "Alternadores", "Motores de arranque", "Sensores", "Cables", "Fusibles", "Luces"]
+    "name": "Soporte",
+    "total": 18
   },
   {
-    "id": "transmision",
-    "name": "Transmisión",
-    "icon": "Settings",
-    "subcategories": ["Kit de embrague", "Discos de embrague", "Platos de presión", "Rodamientos", "Crucetas", "Homocineticas"]
+    "name": "Rodamiento",
+    "total": 17
   },
   {
-    "id": "lubricantes",
-    "name": "Lubricantes",
-    "icon": "Droplet",
-    "subcategories": ["Aceite motor", "Aceite transmisión", "Líquido refrigerante", "Líquido dirección", "Grasas"]
+    "name": "Foco",
+    "total": 16
   },
   {
-    "id": "carroceria",
+    "name": "Depósito de agua",
+    "total": 15
+  },
+  {
+    "name": "Bobinas",
+    "total": 15
+  },
+  {
+    "name": "Axial",
+    "total": 14
+  },
+  {
+    "name": "Disco de freno",
+    "total": 12
+  },
+  {
+    "name": "Accesorio",
+    "total": 11
+  },
+  {
+    "name": "Espejo",
+    "total": 11
+  },
+  {
+    "name": "Termostato",
+    "total": 11
+  },
+  {
+    "name": "Bujía",
+    "total": 10
+  },
+  {
+    "name": "Válvula",
+    "total": 10
+  },
+  {
+    "name": "Aceite",
+    "total": 9
+  },
+  {
+    "name": "Parachoque",
+    "total": 9
+  },
+  {
+    "name": "Cazoleta",
+    "total": 7
+  },
+  {
+    "name": "Guardafango",
+    "total": 6
+  },
+  {
     "name": "Carrocería",
-    "icon": "Car",
-    "subcategories": ["Espejos", "Parachoques", "Guardafangos", "Capó", "Puertas", "Vidrios"]
+    "total": 6
   },
   {
-    "id": "accesorios",
-    "name": "Accesorios",
-    "icon": "Package",
-    "subcategories": ["Alfombras", "Cubre asientos", "Porta equipaje", "Alarmas", "Cámaras", "Navegación"]
+    "name": "Tensor",
+    "total": 6
+  },
+  {
+    "name": "Manilla",
+    "total": 5
+  },
+  {
+    "name": "Maza de rueda",
+    "total": 5
+  },
+  {
+    "name": "Buje",
+    "total": 4
+  },
+  {
+    "name": "Emblemas",
+    "total": 4
+  },
+  {
+    "name": "Homocinética",
+    "total": 3
+  },
+  {
+    "name": "Dirección",
+    "total": 3
+  },
+  {
+    "name": "Aire acondicionado",
+    "total": 2
+  },
+  {
+    "name": "Bisel",
+    "total": 2
+  },
+  {
+    "name": "Bomba",
+    "total": 2
+  },
+  {
+    "name": "Depósito hidráulico",
+    "total": 2
+  },
+  {
+    "name": "Farol",
+    "total": 2
+  },
+  {
+    "name": "Intermitente",
+    "total": 2
+  },
+  {
+    "name": "Intercooler",
+    "total": 2
+  },
+  {
+    "name": "Mascara",
+    "total": 2
+  },
+  {
+    "name": "Lubricantes",
+    "total": 2
+  },
+  {
+    "name": "Reten",
+    "total": 2
+  },
+  {
+    "name": "Tubería",
+    "total": 2
+  },
+  {
+    "name": "Tapabarro",
+    "total": 2
+  },
+  {
+    "name": "Alternador",
+    "total": 1
+  },
+  {
+    "name": "Carter",
+    "total": 1
+  },
+  {
+    "name": "Cuerpo de aceleración",
+    "total": 1
+  },
+  {
+    "name": "Depósito limpiaparabrisas",
+    "total": 1
+  },
+  {
+    "name": "Electroventilador",
+    "total": 1
+  },
+  {
+    "name": "Goma",
+    "total": 1
+  },
+  {
+    "name": "Interruptor",
+    "total": 1
+  },
+  {
+    "name": "Rueda",
+    "total": 1
+  },
+  {
+    "name": "Cable de bujía",
+    "total": 1
+  },
+  {
+    "name": "Logo",
+    "total": 1
+  },
+  {
+    "name": "Motor de partida",
+    "total": 1
+  },
+  {
+    "name": "Óptico",
+    "total": 1
+  },
+  {
+    "name": "Taquis",
+    "total": 1
+  },
+  {
+    "name": "Telecomando",
+    "total": 1
+  },
+  {
+    "name": "Otros",
+    "total": 91
   }
 ]

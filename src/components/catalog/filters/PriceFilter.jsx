@@ -29,7 +29,7 @@ const PriceFilter = ({
     onFilterChange,
     isExpanded,
     onToggle,
-    priceRange = { min: 0, max: 500000 }
+    priceRange = { min: 0, max: 0 }
 }) => {
     // Manejar cambio de precio mínimo
     const handleMinPriceChange = useCallback((e) => {
@@ -69,7 +69,7 @@ const PriceFilter = ({
                         type="range"
                         min={priceRange.min}
                         max={priceRange.max}
-                        step="5000"
+                        step="1000"
                         value={minPrice}
                         onChange={handleMinPriceChange}
                         className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-600"
@@ -83,7 +83,7 @@ const PriceFilter = ({
                         type="range"
                         min={priceRange.min}
                         max={priceRange.max}
-                        step="5000"
+                        step="1000"
                         value={maxPrice}
                         onChange={handleMaxPriceChange}
                         className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-600"

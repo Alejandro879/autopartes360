@@ -1,63 +1,21 @@
-import React, { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
-const Categories = forwardRef((props, ref) => {
+const Categories = () => {
   const categories = [
-    {
-      name: 'Filtros',
-      iconurl: 'repuestos/filtro.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Frenos',
-      iconurl: 'repuestos/freno.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Amortiguadores',
-      iconurl: 'repuestos/amortiguadores.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Lubricantes',
-      iconurl: 'repuestos/aceite.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Baterías',
-      iconurl: 'repuestos/baterias.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Transmisión',
-      iconurl: 'repuestos/trasmision.avif',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Iluminación',
-      iconurl: 'repuestos/iluminacion.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Accesorios',
-      iconurl: 'repuestos/accesorio.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Neumáticos',
-      iconurl: 'repuestos/neumaticos.png',
-      color: 'bg-[#e51b20]',
-    },
-    {
-      name: 'Motor',
-      iconurl: 'repuestos/motor.webp',
-      color: 'bg-[#e51b20]',
-    },
+    { name: 'Filtros', categoria: 'Filtros', iconurl: '/repuestos/filtro.png' },
+    { name: 'Frenos', categoria: 'Frenos', iconurl: '/repuestos/freno.png' },
+    { name: 'Amortiguadores', categoria: 'Amortiguador', iconurl: '/repuestos/amortiguadores.png' },
+    { name: 'Aceites', categoria: 'Aceite', iconurl: '/repuestos/aceite.png' },
+    { name: 'Embrague', categoria: 'Embrague', iconurl: '/repuestos/trasmision.avif' },
+    { name: 'Neblineros', categoria: 'Neblinero', iconurl: '/repuestos/iluminacion.png' },
+    { name: 'Accesorios', categoria: 'Accesorio', iconurl: '/repuestos/accesorio.png' },
+    { name: 'Motor', categoria: 'Motor', iconurl: '/repuestos/motor.webp' },
   ];
 
   return (
-    <section ref={ref} className="bg-white py-12 md:py-16 px-4">
+    <section className="bg-white py-12 md:py-16 px-4">
       <div className="container mx-auto">
         <motion.div
           className="text-center mb-8 md:mb-12 "
@@ -77,7 +35,7 @@ const Categories = forwardRef((props, ref) => {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
           {categories.map((category, index) => (
             <motion.div
-              key={index}
+              key={category.name}
               className="group cursor-pointer border border-gray-200 rounded-xl p-1 md:p-2 bg-white hover:border-none transition-colors"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -85,6 +43,7 @@ const Categories = forwardRef((props, ref) => {
               transition={{ delay: index * 0.05, duration: 0.3 }}
               whileHover={{ y: -5 }}
             >
+              <Link to={`/catalogo?categoria=${category.categoria}`} className='block'>
               <motion.div
                 className={` rounded-xl md:rounded-2xl p-4 md:p-8 text-center transition-all duration-300 hover:shadow-lg`}
                 whileHover={{ scale: 1.05 }}
@@ -107,14 +66,13 @@ const Categories = forwardRef((props, ref) => {
                   {category.name}
                 </h3>
               </motion.div>
+              </Link>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
   );
-});
-
-Categories.displayName = 'Categories';
+};
 
 export default Categories;

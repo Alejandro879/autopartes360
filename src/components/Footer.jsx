@@ -1,5 +1,7 @@
 import React from 'react';
-import { Facebook, Instagram, Twitter, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { INSTAGRAM_URL } from '../config';
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
@@ -79,44 +81,14 @@ const Footer = () => {
             <p className="text-gray-400 text-sm mb-4">
               Mantente actualizado con nuestras últimas ofertas y novedades
             </p>
-            <div className="flex gap-3 mb-6">
-              <motion.a
-                href="https://www.instagram.com/autopartes360.cl/?igsh=MXQzemRiZndqZjRnNw%3D%3D#"
-                className="bg-gray-800 hover:bg-primary p-3 rounded-lg transition-colors"
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.95 }}
-                target="_blank" rel="noopener noreferrer"
-              >
-                <Facebook size={20} />
-              </motion.a>
-              <motion.a
-                href="https://www.instagram.com/autopartes360.cl/?igsh=MXQzemRiZndqZjRnNw%3D%3D#"
-                className="bg-gray-800 hover:bg-primary p-3 rounded-lg transition-colors"
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.95 }}
-                target="_blank" rel="noopener noreferrer"
-              >
-                <Instagram size={20} />
-              </motion.a>
-              <motion.a
-                href="https://www.instagram.com/autopartes360.cl/?igsh=MXQzemRiZndqZjRnNw%3D%3D#"
-                className="bg-gray-800 hover:bg-primary p-3 rounded-lg transition-colors"
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.95 }}
-                target="_blank" rel="noopener noreferrer"
-              >
-                <Twitter size={20} />
-              </motion.a>
-              <motion.a
-                href="https://www.instagram.com/autopartes360.cl/?igsh=MXQzemRiZndqZjRnNw%3D%3D#"
-                className="bg-gray-800 hover:bg-primary p-3 rounded-lg transition-colors"
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.95 }}
-                target="_blank" rel="noopener noreferrer"
-              >
-                <Youtube size={20} />
-              </motion.a>
-            </div>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-block bg-gray-800 hover:bg-primary p-3 rounded-lg transition-colors mb-6">
+              <Instagram size={20} />
+            </a>
+            <ul className="space-y-2 text-sm text-gray-400">
+              {[['/catalogo', 'Catálogo'], ['/marcas', 'Marcas'], ['/nosotros', 'Nosotros'], ['/contacto', 'Contacto'], ['/carrito', 'Carrito']].map(([to, texto]) => (
+                <li key={to}><Link to={to} className="hover:text-primary">{texto}</Link></li>
+              ))}
+            </ul>
 
           </motion.div>
         </div>
@@ -124,22 +96,10 @@ const Footer = () => {
         {/* Línea divisoria */}
         <div className="border-t border-gray-800 mt-6 md:mt-8 pt-6 md:pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm text-gray-400">
-            <p className="text-center md:text-left">© 2025 Autopartes360. Todos los derechos reservados.</p>
+            <p className="text-center md:text-left">© {new Date().getFullYear()} Autopartes360. Todos los derechos reservados.</p>
             <div className="flex gap-4 md:gap-6 flex-wrap justify-center">
-              <motion.a
-                href="#"
-                className="hover:text-primary transition-colors"
-                whileHover={{ scale: 1.05 }}
-              >
-                Términos y Condiciones
-              </motion.a>
-              <motion.a
-                href="#"
-                className="hover:text-primary transition-colors"
-                whileHover={{ scale: 1.05 }}
-              >
-                Política de Privacidad
-              </motion.a>
+              <Link to="/terminos" className="hover:text-primary transition-colors">Términos y Condiciones</Link>
+              <Link to="/privacidad" className="hover:text-primary transition-colors">Política de Privacidad</Link>
             </div>
           </div>
         </div>

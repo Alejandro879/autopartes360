@@ -1,162 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ShoppingCart, Eye, Tag, Package } from 'lucide-react';
-import Button from '../ui/Button';
+import { Link } from 'react-router-dom';
+import { ShoppingCart, MessageCircle, Check } from 'lucide-react';
+import { useState } from 'react';
+import ProductImage from '../ui/ProductImage';
+import { useCart } from '../../context/CartContext';
+import { formatCLP, whatsappUrl } from '../../config';
 
-/**
- * Componente ProductCard - Tarjeta individual de producto
- */
-export const ProductCard = ({ product, onAddToCart, onViewDetails }) => {
-    const MotionDiv = motion.div;
-    const MotionDivInner = motion.div;
+export default function ProductCard({ product }) {
+  const { agregar } = useCart();
+  const [agregado, setAgregado] = useState(false);
+  const { slug, sku, nombre, precio, precioFinal, descuento, stock, imagenes } = product;
+  const ruta = `/producto/${slug}`;
 
-    const {
-        sku,
-        name,
-        price,
-        originalPrice,
-        discount,
-        brand,
-        category,
-        stock,
-        images,
-        isFeatured
-    } = product;
+  const handleAgregar = () => {
+    agregar(product);
+    setAgregado(true);
+    setTimeout(() => setAgregado(false), 1500);
+  };
 
-    const hasDiscount = discount && discount > 0;
-    const isOutOfStock = stock === 0;
-    const isLowStock = stock > 0 && stock <= 5;
+  const boton = 'w-full inline-flex items-center justify-center gap-2 py-2.5 text-xs md:text-sm font-semibold uppercase rounded transition-colors';
 
-    // Formatear precio en CLP
-    const formatPrice = (value) => {
-        return new Intl.NumberFormat('es-CL', {
-            style: 'currency',
-            currency: 'CLP',
-            minimumFractionDigits: 0
-        }).format(value);
-    };
-
-    return (
-        <MotionDiv
-            layout
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.2 }}
-            className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 flex flex-col h-full"
-        >
-            {/* Imagen del producto */}
-            <div className="relative h-48 bg-gray-100 overflow-hidden group">
-                <img
-                    src={images && images.length > 0 ? images[0] : '/placeholder.png'}
-                    alt={name}
-                    className="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-110"
-                    loading="lazy"
-                />
-
-                {/* Badges */}
-                <div className="absolute top-2 left-2 flex flex-col gap-1">
-                    {isFeatured && (
-                        <span className="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">
-                            ⭐ Destacado
-                        </span>
-                    )}
-                    {hasDiscount && (
-                        <span className="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                            -{discount}%
-                        </span>
-                    )}
-                    {isOutOfStock && (
-                        <span className="bg-gray-800 text-white text-xs font-bold px-2 py-1 rounded">
-                            Agotado
-                        </span>
-                    )}
-                    {isLowStock && !isOutOfStock && (
-                        <span className="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">
-                            Últimas unidades
-                        </span>
-                    )}
-                </div>
-
-                {/* Botón de vista rápida */}
-                <MotionDivInner
-                    className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center"
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                >
-                    <Button
-                        variant="primary"
-                        size="sm"
-                        icon={<Eye className="w-4 h-4" />}
-                        onClick={() => onViewDetails && onViewDetails(product)}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    >
-                        Ver Detalles
-                    </Button>
-                </MotionDivInner>
-            </div>
-
-            {/* Contenido del producto */}
-            <div className="p-4 flex flex-col flex-grow">
-                {/* SKU y Marca */}
-                <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
-                    <span className="flex items-center gap-1">
-                        <Package className="w-3 h-3" />
-                        SKU: {sku}
-                    </span>
-                    <span className="font-semibold">{brand}</span>
-                </div>
-
-                {/* Categoría */}
-                <div className="flex items-center gap-1 text-xs text-gray-600 mb-2">
-                    <Tag className="w-3 h-3" />
-                    <span>{category}</span>
-                </div>
-
-                {/* Nombre del producto */}
-                <h3 className="text-sm font-semibold text-gray-900 mb-2 line-clamp-2 flex-grow">
-                    {name}
-                </h3>
-
-                {/* Stock */}
-                {stock > 0 && (
-                    <p className="text-xs text-gray-600 mb-3">
-                        Stock disponible: <span className="font-semibold">{stock}</span>
-                    </p>
-                )}
-
-                {/* Precios */}
-                <div className="mb-3">
-                    {hasDiscount && originalPrice && (
-                        <p className="text-sm text-gray-400 line-through">
-                            {formatPrice(originalPrice)}
-                        </p>
-                    )}
-                    <p className="text-2xl font-bold text-red-600">
-                        {formatPrice(price)}
-                    </p>
-                    {hasDiscount && originalPrice && (
-                        <p className="text-xs text-green-600 font-semibold">
-                            Ahorras {formatPrice(originalPrice - price)}
-                        </p>
-                    )}
-                </div>
-
-                {/* Botón agregar al carrito */}
-                <Button
-                    variant={isOutOfStock ? 'secondary' : 'primary'}
-                    size="md"
-                    disabled={isOutOfStock}
-                    icon={<ShoppingCart className="w-4 h-4" />}
-                    onClick={() => onAddToCart && onAddToCart(product)}
-                    className="w-full mt-auto"
-                >
-                    {isOutOfStock ? 'Sin Stock' : 'Agregar al Carrito'}
-                </Button>
-            </div>
-        </MotionDiv>
-    );
-};
-
-export default ProductCard;
+  return (
+    <article className="group flex flex-col text-center bg-white">
+      <Link to={ruta} className="relative block aspect-square border border-gray-100 group-hover:border-primary transition-colors overflow-hidden">
+        <ProductImage src={imagenes[0]} alt={nombre} className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105" />
+        {descuento > 0 && (
+          <span className="absolute top-2 left-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded">-{descuento}%</span>
+        )}
+      </Link>
+      <h3 className="mt-3 text-sm font-semibold text-gray-900 line-clamp-2 min-h-[2.5rem]">
+        <Link to={ruta} className="hover:text-primary">{nombre}</Link>
+      </h3>
+      <p className="text-xs text-gray-400 mt-1 truncate">SKU: {sku}</p>
+      <p className="mt-1 mb-3">
+        {descuento > 0 && <span className="text-sm text-gray-400 line-through mr-2">{formatCLP(precio)}</span>}
+        <span className="text-lg font-bold text-primary">{formatCLP(precioFinal)}</span>
+      </p>
+      <div className="mt-auto">
+        {stock > 0 ? (
+          <button type="button" onClick={handleAgregar} className={`${boton} bg-black text-white hover:bg-primary`}>
+            {agregado ? <Check className="w-4 h-4" /> : <ShoppingCart className="w-4 h-4" />}
+            {agregado ? 'Agregado' : 'Agregar'}
+          </button>
+        ) : (
+          <a href={whatsappUrl(`Hola, quiero consultar disponibilidad de: ${nombre} (SKU ${sku})`)} target="_blank" rel="noopener noreferrer" className={`${boton} border-2 border-primary text-primary hover:bg-primary hover:text-white`}>
+            <MessageCircle className="w-4 h-4" />
+            Consultar
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
