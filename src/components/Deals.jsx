@@ -89,7 +89,7 @@ const Deals = () => {
 
             <div className="space-y-4">
               <h4 className="text-lg md:text-xl font-bold text-gray-900">
-                Sistema de Frenos Completo
+                Kit de embrague Sail 1.4/1.5
               </h4>
               <p className="text-gray-600 text-sm md:text-base">
                 Incluye discos, pastillas y líquido de frenos para todas las marcas
@@ -103,7 +103,7 @@ const Deals = () => {
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
                 >
-                  $94.990
+                  $65.000
                 </motion.span>
               </div>
               <motion.a

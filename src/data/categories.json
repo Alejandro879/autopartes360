@@ -1,0 +1,50 @@
+[
+  {
+    "id": "frenos",
+    "name": "Frenos",
+    "icon": "CircleDot",
+    "subcategories": ["Pastillas", "Discos", "Tambores", "Zapatas", "Cilindros", "Líquido de frenos"]
+  },
+  {
+    "id": "motor",
+    "name": "Motor",
+    "icon": "Cog",
+    "subcategories": ["Filtros de aire", "Filtros de aceite", "Bujías", "Correas", "Bombas de agua", "Termostatos", "Empaques"]
+  },
+  {
+    "id": "suspension",
+    "name": "Suspensión",
+    "icon": "ArrowUpDown",
+    "subcategories": ["Amortiguadores", "Espirales", "Rótulas", "Terminales", "Bujes", "Barras estabilizadoras"]
+  },
+  {
+    "id": "electrico",
+    "name": "Eléctrico",
+    "icon": "Zap",
+    "subcategories": ["Baterías", "Alternadores", "Motores de arranque", "Sensores", "Cables", "Fusibles", "Luces"]
+  },
+  {
+    "id": "transmision",
+    "name": "Transmisión",
+    "icon": "Settings",
+    "subcategories": ["Kit de embrague", "Discos de embrague", "Platos de presión", "Rodamientos", "Crucetas", "Homocineticas"]
+  },
+  {
+    "id": "lubricantes",
+    "name": "Lubricantes",
+    "icon": "Droplet",
+    "subcategories": ["Aceite motor", "Aceite transmisión", "Líquido refrigerante", "Líquido dirección", "Grasas"]
+  },
+  {
+    "id": "carroceria",
+    "name": "Carrocería",
+    "icon": "Car",
+    "subcategories": ["Espejos", "Parachoques", "Guardafangos", "Capó", "Puertas", "Vidrios"]
+  },
+  {
+    "id": "accesorios",
+    "name": "Accesorios",
+    "icon": "Package",
+    "subcategories": ["Alfombras", "Cubre asientos", "Porta equipaje", "Alarmas", "Cámaras", "Navegación"]
+  }
+]

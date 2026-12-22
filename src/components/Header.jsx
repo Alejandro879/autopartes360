@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Heart, Search, Phone, Menu, X } from 'lucide-react';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,6 +9,7 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
   const [showResults, setShowResults] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchRef = useRef(null);
+  const navigate = useNavigate();
   const brands = [
     {
       name: 'CHEVROLET',
@@ -260,9 +262,16 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
                 className="md:hidden overflow-hidden mb-4 pb-4 border-b border-gray-200"
               >
                 <div className="flex flex-col gap-3">
-                  <a href="#" className="text-gray-700 hover:text-primary transition-colors font-medium text-sm py-2">
+                  <Link to="/" className="text-gray-700 hover:text-primary transition-colors font-medium text-sm py-2">
                     Inicio
-                  </a>
+                  </Link>
+                  <Link
+                    to="/catalogo"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-gray-700 hover:text-primary transition-colors font-medium text-sm py-2 text-left"
+                  >
+                    Catálogo Completo
+                  </Link>
                   <button
                     onClick={() => {
                       onCategoriesClick();
@@ -279,9 +288,15 @@ const Header = ({ products, onProductSelect, onCategoriesClick, onBrandClick }) 
 
           {/* Menú principal - visible en desktop */}
           <div className="hidden md:flex items-center justify-center gap-6 mb-4">
-            <a href="#" className="text-gray-700 hover:text-primary transition-colors font-medium text-sm">
+            <Link to="/" className="text-gray-700 hover:text-primary transition-colors font-medium text-sm">
               Inicio
-            </a>
+            </Link>
+            <Link
+              to="/catalogo"
+              className="text-gray-700 hover:text-primary transition-colors font-medium text-sm"
+            >
+              Catálogo Completo
+            </Link>
             <button
               onClick={onCategoriesClick}
               className="text-gray-700 hover:text-primary transition-colors font-medium text-sm"
