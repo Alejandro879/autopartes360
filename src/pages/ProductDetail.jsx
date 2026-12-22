@@ -1,17 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import FavoriteButton from '../components/FavoriteButton';
+import ProductStrip from '../components/catalog/ProductStrip';
+import { useVistos } from '../hooks/useStore';
 import { Link, useParams } from 'react-router-dom';
 import { ShoppingCart, MessageCircle, Minus, Plus, Share2, ArrowRight } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import PageMeta from '../components/PageMeta';
-import ProductCard from '../components/catalog/ProductCard';
 import ProductImage from '../components/ui/ProductImage';
 import { useCatalogo } from '../hooks/useCatalogo';
 import { useCart } from '../context/CartContext';
 import { getRelacionados } from '../services/catalogo';
 import { formatCLP, whatsappUrl } from '../config';
 
-function Detalle({ producto, relacionados }) {
+function Detalle({ producto, relacionados, recientes }) {
   const { agregar, items } = useCart();
+  const { registrar } = useVistos();
+  useEffect(() => { registrar(producto.sku); }, [producto.sku, registrar]);
   const [imagen, setImagen] = useState(0);
   const [cantidad, setCantidad] = useState(1);
   const [pestana, setPestana] = useState('descripcion');
@@ -50,23 +54,24 @@ function Detalle({ producto, relacionados }) {
 
   const tab = (id, texto) => (
     <button type="button" role="tab" aria-selected={pestana === id} onClick={() => setPestana(id)}
-      className={`px-6 py-3 text-sm font-semibold uppercase border transition-colors ${pestana === id ? 'bg-primary border-primary text-white' : 'bg-white border-gray-200 text-gray-800 hover:border-primary'}`}>
+      className={`px-5 py-2 text-sm font-semibold rounded-full border transition ${pestana === id ? 'bg-primary border-primary text-white' : 'bg-white border-gray-200 text-gray-800 hover:border-primary'}`}>
       {texto}
     </button>
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10 md:py-16">
+    <div className="max-w-6xl mx-auto px-4 py-6 md:py-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         <div className="min-w-0">
-          <div className="aspect-square border border-gray-200">
-            <ProductImage src={imagenes[imagen]} alt={nombre} loading="eager" className="w-full h-full object-contain p-4" />
+          <div className="relative aspect-square rounded-xl border border-gray-200 overflow-hidden">
+            <FavoriteButton sku={sku} className="absolute top-3 right-3 z-10" />
+            <ProductImage key={imagen} src={imagenes[imagen]} alt={nombre} loading="eager" className="w-full h-full object-contain p-4 animate-pop" />
           </div>
           {imagenes.length > 1 && (
             <div className="flex flex-wrap gap-3 mt-3">
               {imagenes.map((src, i) => (
                 <button key={src} type="button" onClick={() => setImagen(i)} aria-label={`Ver imagen ${i + 1}`}
-                  className={`w-20 h-20 border ${i === imagen ? 'border-primary' : 'border-gray-200'}`}>
+                  className={`w-20 h-20 rounded-lg border-2 transition ${i === imagen ? 'border-primary' : 'border-gray-200'}`}>
                   <ProductImage src={src} alt="" className="w-full h-full object-contain p-1" />
                 </button>
               ))}
@@ -75,7 +80,7 @@ function Detalle({ producto, relacionados }) {
         </div>
 
         <div className="min-w-0">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 break-words">{nombre}</h2>
+          <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-3 break-words">{nombre}</h1>
           <p className="flex flex-wrap items-baseline gap-3 pb-5 border-b border-gray-200">
             <span className="text-3xl font-bold text-primary">{formatCLP(precioFinal)}</span>
             {descuento > 0 && (
@@ -109,15 +114,15 @@ function Detalle({ producto, relacionados }) {
           <div className="flex flex-wrap gap-3">
             {stock > 0 && (
               <button type="button" onClick={handleAgregar} disabled={disponible === 0}
-                className="inline-flex items-center gap-2 bg-primary hover:bg-black text-white px-6 py-3 rounded font-semibold uppercase text-sm transition-colors disabled:opacity-50">
+                className="btn-primary py-3 flex-1 sm:flex-none">
                 <ShoppingCart className="w-4 h-4" /> Agregar al carrito
               </button>
             )}
             <a href={whatsappUrl(`Hola, quiero consultar por: ${nombre} (SKU ${sku})`)} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-black hover:bg-primary text-white px-6 py-3 rounded font-semibold uppercase text-sm transition-colors">
+              className="btn-dark py-3">
               <MessageCircle className="w-4 h-4" /> Consultar
             </a>
-            <button type="button" onClick={compartir} className="inline-flex items-center gap-2 border border-gray-300 hover:border-primary px-4 py-3 rounded text-sm font-semibold">
+            <button type="button" onClick={compartir} className="btn-outline py-3">
               <Share2 className="w-4 h-4" /> Compartir
             </button>
           </div>
@@ -125,7 +130,7 @@ function Detalle({ producto, relacionados }) {
         </div>
       </div>
 
-      <div role="tablist" className="flex justify-center gap-3 mt-12 mb-8">
+      <div role="tablist" className="flex justify-center gap-3 mt-10 mb-6">
         {tab('descripcion', 'Descripción')}
         {tab('compatibilidad', 'Compatibilidad')}
       </div>
@@ -154,14 +159,8 @@ function Detalle({ producto, relacionados }) {
         <p className="text-center text-gray-600">Sin detalle de compatibilidad. Confírmala por WhatsApp antes de comprar.</p>
       )}
 
-      {relacionados.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Productos relacionados</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {relacionados.map((p) => <ProductCard key={p.sku} product={p} />)}
-          </div>
-        </section>
-      )}
+      <ProductStrip titulo="Productos relacionados" productos={relacionados} />
+      <ProductStrip titulo="Vistos recientemente" productos={recientes} />
     </div>
   );
 }
@@ -169,6 +168,7 @@ function Detalle({ producto, relacionados }) {
 export default function ProductDetail() {
   const { slug } = useParams();
   const { productos, cargando, error } = useCatalogo();
+  const { vistos } = useVistos();
   const producto = productos.find((p) => p.slug === slug);
 
   if (!producto) {
@@ -185,8 +185,9 @@ export default function ProductDetail() {
   return (
     <>
       <PageMeta titulo={producto.nombre} descripcion={`${producto.nombre}. SKU ${producto.sku}. ${formatCLP(producto.precioFinal)}.`} />
-      <PageBanner titulo="Detalle del producto" migas={[{ texto: 'Catálogo', to: '/catalogo' }, { texto: producto.sku }]} />
-      <Detalle key={producto.sku} producto={producto} relacionados={getRelacionados(productos, producto)} />
+      <PageBanner migas={[{ texto: 'Catálogo', to: '/catalogo' }, { texto: producto.sku }]} />
+      <Detalle key={producto.sku} producto={producto} relacionados={getRelacionados(productos, producto)}
+        recientes={vistos.filter((s) => s !== producto.sku).map((s) => productos.find((p) => p.sku === s)).filter(Boolean).slice(0, 4)} />
     </>
   );
 }

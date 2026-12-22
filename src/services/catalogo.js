@@ -3,10 +3,14 @@
 import { IMAGENES_URL } from '../config';
 
 let cache;
+let resueltos;
+
+export const productosCargados = () => resueltos;
 
 async function cargar() {
   const { default: datos } = await import('../data/products.json');
-  return datos.map((p) => ({ ...p, imagenes: p.imagenes.map((ruta) => `${IMAGENES_URL}${ruta}`) }));
+  resueltos = datos.map((p) => ({ ...p, imagenes: p.imagenes.map((ruta) => `${IMAGENES_URL}${ruta}`) }));
+  return resueltos;
 }
 
 export function getProductos() {
@@ -34,12 +38,17 @@ export function getRelacionados(productos, producto, cantidad = 4) {
 }
 
 const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const textos = new WeakMap();
 
 /** Todas las palabras buscadas deben aparecer, sin importar tildes ni orden. */
 export function coincide(producto, consulta) {
-  const contenido = normalizar(
-    [producto.nombre, producto.sku, producto.marca, producto.categoria, producto.modelo,
-      ...producto.compatibilidades.map((c) => c.texto)].join(' '),
-  );
+  let contenido = textos.get(producto);
+  if (!contenido) {
+    contenido = normalizar(
+      [producto.nombre, producto.sku, producto.marca, producto.categoria, producto.modelo,
+        ...producto.compatibilidades.map((c) => c.texto)].join(' '),
+    );
+    textos.set(producto, contenido);
+  }
   return normalizar(consulta).split(/\s+/).filter(Boolean).every((palabra) => contenido.includes(palabra));
 }

@@ -2,8 +2,8 @@ import { AlertCircle } from 'lucide-react';
 import ProductCard from './ProductCard';
 import Button from '../ui/Button';
 
-export default function ProductGrid({ products, isLoading, page, onPageChange, itemsPerPage = 12 }) {
-  const grid = 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6';
+export default function ProductGrid({ products, isLoading, page, onPageChange, onReset, itemsPerPage = 12 }) {
+  const grid = 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5';
 
   if (isLoading) {
     return (
@@ -24,7 +24,8 @@ export default function ProductGrid({ products, isLoading, page, onPageChange, i
       <div className="flex flex-col items-center py-16 px-4 text-center">
         <AlertCircle className="w-16 h-16 text-gray-400 mb-4" />
         <h3 className="text-xl font-semibold text-gray-700 mb-2">No se encontraron productos</h3>
-        <p className="text-gray-500 max-w-md">Intenta con otra búsqueda o quita algún filtro.</p>
+        <p className="text-gray-500 max-w-md mb-5">Intenta con otra búsqueda o quita algún filtro.</p>
+        <button type="button" onClick={onReset} className="btn-primary">Limpiar filtros</button>
       </div>
     );
   }
@@ -41,8 +42,8 @@ export default function ProductGrid({ products, isLoading, page, onPageChange, i
         Mostrando {start + 1} a {Math.min(start + itemsPerPage, products.length)} de {products.length} productos
       </p>
       <div className={grid}>
-        {products.slice(start, start + itemsPerPage).map((product) => (
-          <ProductCard key={product.sku} product={product} />
+        {products.slice(start, start + itemsPerPage).map((product, i) => (
+          <ProductCard key={product.sku} product={product} index={i} />
         ))}
       </div>
       {totalPages > 1 && (

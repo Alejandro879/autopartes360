@@ -16,8 +16,8 @@ const DOCUMENTOS = {
   privacidad: {
     titulo: 'Política de Privacidad',
     secciones: [
-      ['Qué datos usamos', 'El nombre, comuna, dirección y comentarios que escribes se incluyen en el mensaje de WhatsApp que tú decides enviar. Este sitio no los guarda en un servidor propio.'],
-      ['En tu navegador', 'El contenido del carrito se guarda en el almacenamiento local de tu navegador. Puedes borrarlo vaciando el carrito.'],
+      ['Qué datos usamos', 'El nombre, comuna, dirección y comentarios que escribes se incluyen en el mensaje de WhatsApp que tú decides enviar. Este sitio no los guarda en un servidor propio. Si marcas "Recordar mis datos", quedan en tu navegador y puedes borrarlos desde el carrito.'],
+      ['En tu navegador', 'El carrito, el historial de pedidos, los favoritos, los productos vistos y, si lo autorizas, tus datos de entrega se guardan en el almacenamiento local de tu navegador. Puedes eliminarlos desde el sitio o borrando los datos del navegador.'],
       ['Servicios de terceros', 'El sitio usa servicios de Google (mapas, fuentes y analítica) y abre WhatsApp, que aplican sus propias políticas.'],
       ['Tus derechos', `Puedes pedir acceso, corrección o eliminación de tus datos escribiendo a ${EMAIL} o al ${TELEFONO}.`],
     ],
@@ -30,7 +30,7 @@ export default function Legal({ tipo }) {
     <>
       <PageMeta titulo={titulo} />
       <PageBanner titulo={titulo} migas={[{ texto: titulo }]} />
-      <div className="max-w-3xl mx-auto px-4 py-12 space-y-8">
+      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6 animate-rise">
         {secciones.map(([encabezado, texto]) => (
           <section key={encabezado}>
             <h2 className="text-xl font-bold text-gray-900 mb-2">{encabezado}</h2>

@@ -32,9 +32,7 @@ const FeaturedProducts = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
           {destacados.map((product) => (
-            <div key={product.sku} className="bg-white rounded-xl p-3 shadow-sm hover:shadow-xl transition-shadow flex flex-col">
-              <ProductCard product={product} />
-            </div>
+            <ProductCard key={product.sku} product={product} />
           ))}
         </div>
 

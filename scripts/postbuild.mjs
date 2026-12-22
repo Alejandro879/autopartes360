@@ -16,7 +16,8 @@ const guardar = (archivo, html) => {
   writeFileSync(destino, html);
 };
 
-for (const ruta of rutas.filter((r) => r !== '/')) {
+// Páginas personales: no van en el sitemap, pero deben abrir directo
+for (const ruta of [...rutas.filter((r) => r !== '/'), '/carrito', '/pedidos', '/favoritos']) {
   let html = base.replace(/(<link rel="canonical" href=")[^"]*"/, `$1${SITIO}${ruta}"`);
   const nombre = productos.get(ruta);
   if (nombre) html = html.replace(/<title>.*?<\/title>/, () => `<title>${escapar(nombre)} | Autopartes360</title>`);

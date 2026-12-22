@@ -1,4 +1,9 @@
 import { useEffect } from 'react';
+// eslint-disable-next-line no-unused-vars
+import { MotionConfig, motion } from 'framer-motion';
+import CartDrawer from './components/cart/CartDrawer';
+import Favorites from './pages/Favorites';
+import { Orders, OrderDetail } from './pages/Orders';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -14,36 +19,52 @@ import Legal from './pages/Legal';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
   return null;
+}
+
+function Paginas() {
+  const { pathname } = useLocation();
+  return (
+    // Solo opacidad: un transform aquí rompería los elementos fijos
+    <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/catalogo" element={<Catalog />} />
+        <Route path="/producto/:slug" element={<ProductDetail />} />
+        <Route path="/carrito" element={<Cart />} />
+        <Route path="/pedidos" element={<Orders />} />
+        <Route path="/pedido/:codigo" element={<OrderDetail />} />
+        <Route path="/favoritos" element={<Favorites />} />
+        <Route path="/marcas" element={<Brands />} />
+        <Route path="/marcas/:marca" element={<Brand />} />
+        <Route path="/nosotros" element={<About />} />
+        <Route path="/contacto" element={<Contact />} />
+        <Route path="/terminos" element={<Legal tipo="terminos" />} />
+        <Route path="/privacidad" element={<Legal tipo="privacidad" />} />
+        <Route path="*" element={<p className="py-24 text-center text-gray-600">Página no encontrada. <Link to="/" className="text-primary underline">Ir al inicio</Link></p>} />
+      </Routes>
+    </motion.div>
+  );
 }
 
 function App() {
   return (
+      <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <CartProvider>
           <ScrollToTop />
-          <div className="min-h-screen bg-white">
+          <div className="min-h-screen bg-white flex flex-col">
             <Header />
-            <main>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/catalogo" element={<Catalog />} />
-                <Route path="/producto/:slug" element={<ProductDetail />} />
-                <Route path="/carrito" element={<Cart />} />
-                <Route path="/marcas" element={<Brands />} />
-                <Route path="/marcas/:marca" element={<Brand />} />
-                <Route path="/nosotros" element={<About />} />
-                <Route path="/contacto" element={<Contact />} />
-                <Route path="/terminos" element={<Legal tipo="terminos" />} />
-                <Route path="/privacidad" element={<Legal tipo="privacidad" />} />
-                <Route path="*" element={<p className="py-24 text-center text-gray-600">Página no encontrada. <Link to="/" className="text-primary underline">Ir al inicio</Link></p>} />
-              </Routes>
+            <main className="flex-1">
+              <Paginas />
             </main>
             <Footer />
           </div>
+          <CartDrawer />
         </CartProvider>
       </BrowserRouter>
+    </MotionConfig>
   );
 }
 

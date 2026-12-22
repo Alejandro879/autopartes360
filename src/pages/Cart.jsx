@@ -1,105 +1,126 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Minus, Plus, Trash2, Send } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Send, ShoppingCart } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import PageMeta from '../components/PageMeta';
-import ProductImage from '../components/ui/ProductImage';
+import CartLines from '../components/cart/CartLines';
 import { useCart } from '../context/CartContext';
+import { useCliente, usePedidos } from '../hooks/useStore';
+import { mensajePedido, nuevoCodigo } from '../services/pedidos';
 import { formatCLP, whatsappUrl, DIRECCION } from '../config';
 
-const campo = 'w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary';
-
 export default function Cart() {
-  const { items, total, cargando, cambiar, quitar, vaciar } = useCart();
-  const [pedido, setPedido] = useState({ nombre: '', entrega: 'retiro', comuna: '', direccion: '', comentario: '' });
-  const set = (key) => (e) => setPedido((previo) => ({ ...previo, [key]: e.target.value }));
+  const { items, total, cargando, vaciar } = useCart();
+  const { cliente, setCliente } = useCliente();
+  const { agregar } = usePedidos();
+  const navigate = useNavigate();
+  const [datos, setDatos] = useState(cliente);
+  const [comentario, setComentario] = useState('');
+  const [recordar, setRecordar] = useState(true);
+  const set = (key) => (e) => setDatos((previo) => ({ ...previo, [key]: e.target.value }));
+  const haySalvados = Boolean(cliente.nombre);
+
+  const olvidar = () => {
+    const limpio = { nombre: '', entrega: 'retiro', comuna: '', direccion: '' };
+    setCliente(limpio);
+    setDatos(limpio);
+    setRecordar(false);
+  };
 
   const enviar = (e) => {
     e.preventDefault();
-    const lineas = items.map(({ producto, cantidad }) =>
-      `• ${cantidad} x ${producto.nombre} (SKU ${producto.sku}) - ${formatCLP(producto.precioFinal * cantidad)}`);
-    const entrega = pedido.entrega === 'retiro'
-      ? 'Retiro en tienda'
-      : `Despacho a ${pedido.direccion.trim()}, ${pedido.comuna.trim()}`;
-    const mensaje = [
-      'Hola, quiero hacer este pedido:',
-      '',
-      ...lineas,
-      '',
-      `Total: ${formatCLP(total)} (IVA incluido, sin despacho)`,
-      `Nombre: ${pedido.nombre.trim()}`,
-      `Entrega: ${entrega}`,
-      pedido.comentario.trim() && `Comentario: ${pedido.comentario.trim()}`,
-    ].filter((linea) => linea || linea === '').join('\n');
-    window.open(whatsappUrl(mensaje), '_blank', 'noopener,noreferrer');
+    const limpio = {
+      nombre: datos.nombre.trim(),
+      entrega: datos.entrega,
+      comuna: datos.comuna.trim(),
+      direccion: datos.direccion.trim(),
+    };
+    const pedido = {
+      codigo: nuevoCodigo(),
+      fecha: new Date().toISOString(),
+      cliente: limpio,
+      comentario: comentario.trim(),
+      total,
+      items: items.map(({ producto, cantidad }) => ({
+        sku: producto.sku,
+        slug: producto.slug,
+        nombre: producto.nombre,
+        imagen: producto.imagenes[0] ?? '',
+        precio: producto.precioFinal,
+        cantidad,
+      })),
+    };
+    window.open(whatsappUrl(mensajePedido(pedido)), '_blank', 'noopener,noreferrer');
+    agregar(pedido);
+    if (recordar) setCliente(limpio);
+    vaciar();
+    navigate(`/pedido/${pedido.codigo}`, { state: { nuevo: true } });
   };
 
   return (
     <>
       <PageMeta titulo="Carrito" />
       <PageBanner titulo="Tu carrito" migas={[{ texto: 'Catálogo', to: '/catalogo' }, { texto: 'Carrito' }]} />
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-6xl mx-auto px-4 py-6 md:py-8">
         {items.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-600 mb-4">{cargando ? 'Cargando tu carrito…' : 'Tu carrito está vacío.'}</p>
-            <Link to="/catalogo" className="inline-block bg-primary text-white px-6 py-3 rounded font-semibold">Ver catálogo</Link>
+          <div className="text-center py-16 animate-rise">
+            <ShoppingCart className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+            <p className="text-gray-600 mb-5">{cargando ? 'Cargando tu carrito…' : 'Tu carrito está vacío.'}</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/catalogo" className="btn-primary">Ver catálogo</Link>
+              <Link to="/pedidos" className="btn-outline">Mis pedidos</Link>
+            </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2">
-              <ul className="divide-y divide-gray-200 border-y border-gray-200">
-                {items.map(({ producto, cantidad }) => (
-                  <li key={producto.sku} className="flex gap-4 py-4">
-                    <Link to={`/producto/${producto.slug}`} className="w-20 h-20 shrink-0 border border-gray-100">
-                      <ProductImage src={producto.imagenes[0]} alt={producto.nombre} className="w-full h-full object-contain p-1" />
-                    </Link>
-                    <div className="flex-1 min-w-0">
-                      <Link to={`/producto/${producto.slug}`} className="font-semibold text-gray-900 hover:text-primary break-words">{producto.nombre}</Link>
-                      <p className="text-xs text-gray-500">SKU: {producto.sku} · {formatCLP(producto.precioFinal)} c/u</p>
-                      <div className="flex flex-wrap items-center gap-3 mt-2">
-                        <div className="flex items-center border border-gray-200 rounded">
-                          <button type="button" aria-label="Restar uno" onClick={() => cambiar(producto.sku, cantidad - 1)} disabled={cantidad <= 1} className="p-2 disabled:opacity-30"><Minus className="w-4 h-4" /></button>
-                          <span className="w-8 text-center font-semibold">{cantidad}</span>
-                          <button type="button" aria-label="Sumar uno" onClick={() => cambiar(producto.sku, cantidad + 1)} disabled={cantidad >= producto.stock} className="p-2 disabled:opacity-30"><Plus className="w-4 h-4" /></button>
-                        </div>
-                        <button type="button" onClick={() => quitar(producto.sku)} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary"><Trash2 className="w-4 h-4" /> Quitar</button>
-                        <span className="ml-auto font-bold text-primary">{formatCLP(producto.precioFinal * cantidad)}</span>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => window.confirm('¿Vaciar el carrito?') && vaciar()} className="mt-4 text-sm text-gray-500 hover:text-primary underline">Vaciar carrito</button>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+            <div className="lg:col-span-3 min-w-0 rounded-xl border border-gray-200 px-4">
+              <CartLines />
+              <div className="flex justify-between py-3 border-t border-gray-100 text-sm">
+                <Link to="/catalogo" className="text-primary font-semibold hover:underline">Seguir comprando</Link>
+                <button type="button" onClick={() => window.confirm('¿Vaciar el carrito?') && vaciar()} className="text-gray-500 hover:text-primary">Vaciar carrito</button>
+              </div>
             </div>
 
-            <form onSubmit={enviar} className="bg-gray-50 border border-gray-200 rounded-xl p-6 space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Tu pedido</h2>
-              <p className="flex justify-between text-lg"><span>Total</span><strong className="text-primary">{formatCLP(total)}</strong></p>
+            <form onSubmit={enviar} className="lg:col-span-2 bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-4">
+              <h2 className="text-lg font-bold text-gray-900">Datos del pedido</h2>
               <label className="block text-sm font-medium text-gray-700">Nombre
-                <input required pattern=".*\S.*" value={pedido.nombre} onChange={set('nombre')} autoComplete="name" className={`${campo} mt-1`} />
+                <input required pattern=".*\S.*" value={datos.nombre} onChange={set('nombre')} autoComplete="name" className="field mt-1" />
               </label>
-              <label className="block text-sm font-medium text-gray-700">Entrega
-                <select value={pedido.entrega} onChange={set('entrega')} className={`${campo} mt-1 bg-white`}>
-                  <option value="retiro">Retiro en tienda</option>
-                  <option value="despacho">Despacho</option>
-                </select>
-              </label>
-              {pedido.entrega === 'retiro' ? (
+              <fieldset>
+                <legend className="text-sm font-medium text-gray-700 mb-1">Entrega</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {[['retiro', 'Retiro en tienda'], ['despacho', 'Despacho']].map(([valor, texto]) => (
+                    <label key={valor} className={`cursor-pointer rounded-lg border px-3 py-2.5 text-center text-sm font-semibold transition has-[:focus-visible]:ring-2 ${datos.entrega === valor ? 'border-primary bg-red-50 text-primary' : 'border-gray-300 bg-white text-gray-600'}`}>
+                      <input type="radio" name="entrega" value={valor} checked={datos.entrega === valor} onChange={set('entrega')} className="sr-only" />
+                      {texto}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              {datos.entrega === 'retiro' ? (
                 <p className="text-xs text-gray-500">{DIRECCION}</p>
               ) : (
-                <>
+                <div className="space-y-4 animate-rise">
                   <label className="block text-sm font-medium text-gray-700">Comuna
-                    <input required pattern=".*\S.*" value={pedido.comuna} onChange={set('comuna')} autoComplete="address-level2" className={`${campo} mt-1`} />
+                    <input required pattern=".*\S.*" value={datos.comuna} onChange={set('comuna')} autoComplete="address-level2" className="field mt-1" />
                   </label>
                   <label className="block text-sm font-medium text-gray-700">Dirección
-                    <input required pattern=".*\S.*" value={pedido.direccion} onChange={set('direccion')} autoComplete="street-address" className={`${campo} mt-1`} />
+                    <input required pattern=".*\S.*" value={datos.direccion} onChange={set('direccion')} autoComplete="street-address" className="field mt-1" />
                   </label>
-                </>
+                </div>
               )}
               <label className="block text-sm font-medium text-gray-700">Comentario (opcional)
-                <textarea rows="3" value={pedido.comentario} onChange={set('comentario')} className={`${campo} mt-1`} />
+                <textarea rows="2" value={comentario} onChange={(e) => setComentario(e.target.value)} className="field mt-1" />
               </label>
-              <button type="submit" className="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-black text-white py-3 rounded-lg font-semibold transition-colors">
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <label className="flex items-center gap-2 text-gray-700">
+                  <input type="checkbox" checked={recordar} onChange={(e) => setRecordar(e.target.checked)} className="w-4 h-4 accent-red-600" />
+                  Recordar mis datos
+                </label>
+                {haySalvados && <button type="button" onClick={olvidar} className="text-gray-500 underline hover:text-primary">Borrar mis datos</button>}
+              </div>
+              <p className="flex justify-between items-baseline border-t border-gray-200 pt-3"><span>Total</span><strong className="text-2xl text-primary">{formatCLP(total)}</strong></p>
+              <button type="submit" className="btn-primary w-full py-3">
                 <Send className="w-4 h-4" /> Enviar pedido por WhatsApp
               </button>
               <p className="text-xs text-gray-500">Se abrirá WhatsApp con el mensaje listo. Stock, despacho y pago se confirman por ese medio.</p>

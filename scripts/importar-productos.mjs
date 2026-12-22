@@ -57,6 +57,22 @@ const categoria = (v) => {
   return CATEGORIAS[limpia] ?? limpia.charAt(0) + limpia.slice(1).toLowerCase();
 };
 
+// Une formas distintas de escribir el mismo modelo, sin mezclar versiones
+const normalizarModelo = (marca, palabras) => {
+  let m = palabras.filter((p, i) => p !== palabras[i - 1]).join(' ')
+    .replace(/\b(TM|N|V)-(\d)/g, '$1$2')
+    .replace(/\bPICKUP\b/g, 'PICK UP')
+    .replace(/\bD-?MAX\b/g, 'D-MAX')
+    .replace(/\bCROS\b/g, 'CROSS')
+    .replace(/\bSKYN\b/g, 'SKIN')
+    .replace(/\bOLED\b/g, 'OLD')
+    .replace(/^GRAN(D)? TIGGO/, 'GRAND TIGGO')
+    .replace(/^NEW (.+)$/, '$1 NEW')
+    .replace(/(\b\d{3}\b)( \1)+/g, '$1');
+  if (marca === 'MG') m = m.replace(/^MG (?=\S)/, '').replace(/^(\d)/, 'MG$1').replace(/^(GT|GS)$/, 'MG $1');
+  return m === marca ? '' : m;
+};
+
 // "Chevrolet SAIL (2010-2015) 1.4 [nota interna]" -> marca, modelo y años
 const compatibilidad = (bruto) => {
   const limpio = texto(bruto.replace(/\[[^\]]*\]?/g, ' '));
@@ -73,7 +89,7 @@ const compatibilidad = (bruto) => {
   return {
     marca,
     // Algunas filas mezclan marcas ("Chery Foton Midi"): ese modelo no se lista
-    modelo: MARCAS_VEHICULO.includes(modelo[0]) && modelo[0] !== marca ? '' : modelo.join(' '),
+    modelo: MARCAS_VEHICULO.includes(modelo[0]) && modelo[0] !== marca ? '' : normalizarModelo(marca, modelo),
     desde: anios ? Number(anios[1]) : null,
     hasta: anios ? Number(anios[2]) : null,
     texto: limpio,

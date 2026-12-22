@@ -1,105 +1,134 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { Filter, Search, X } from 'lucide-react';
-import FilterSidebar from './FilterSidebar';
-import SortControls from './SortControls';
+import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import FilterPanel from './FilterPanel';
 import ProductGrid from './ProductGrid';
-import Button from '../ui/Button';
+import ProductStrip from './ProductStrip';
+import Drawer from '../ui/Drawer';
+import Dropdown from '../ui/Dropdown';
 import { useProductFilters } from '../../hooks/useProductFilters';
 import { useCatalogo } from '../../hooks/useCatalogo';
+import { useVistos } from '../../hooks/useStore';
+import { sortOptions } from '../../types/index';
+import { formatCLP } from '../../config';
 import categorias from '../../data/categories.json';
 
-const PESTANAS = categorias.filter((c) => c.name !== 'Otros').slice(0, 7);
+const PESTANAS = categorias.filter((c) => c.name !== 'Otros').slice(0, 9);
 
-/** Catálogo con pestañas, filtros y paginación. marcaFija se usa en /marcas/:marca. */
+/** Catálogo con categorías, filtros y paginación. marcaFija se usa en /marcas/:marca. */
 export default function ProductCatalog({ marcaFija = '' }) {
   const { productos, cargando, error } = useCatalogo();
+  const { vistos } = useVistos();
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
   const {
-    filters, filteredProducts, priceRange, page, setPage, updateFilter, resetFilters, activeFiltersCount,
+    filters, filteredProducts, facetas, priceRange, conPrecio, page, setPage,
+    updateFilter, updateFilters, resetFilters, activeFiltersCount,
   } = useProductFilters(productos, { marcaFija });
 
-  const sidebarProps = {
-    filters,
-    priceRange,
-    activeFiltersCount,
-    marcaFija,
-    onFilterChange: updateFilter,
-    onResetFilters: resetFilters,
-  };
+  const panel = { filters, facetas, priceRange, marcaFija, onChange: updateFilters };
+  const limpiar = () => updateFilters({ searchQuery: '', selectedCategory: '', selectedBrand: '', selectedModel: '', selectedYear: '', minPrice: '', maxPrice: '', inStockOnly: false });
 
   const chips = [
-    ['searchQuery', filters.searchQuery && `"${filters.searchQuery}"`],
-    ['selectedCategory', filters.selectedCategory],
-    ['selectedBrand', !marcaFija && filters.selectedBrand],
-    ['selectedModel', filters.selectedModel],
-    ['selectedYear', filters.selectedYear],
-  ].filter(([, texto]) => texto);
+    [filters.searchQuery && `"${filters.searchQuery}"`, { searchQuery: '' }],
+    [filters.selectedCategory, { selectedCategory: '' }],
+    [!marcaFija && filters.selectedBrand, { selectedBrand: '' }],
+    [filters.selectedModel, { selectedModel: '' }],
+    [filters.selectedYear, { selectedYear: '' }],
+    [conPrecio && `${formatCLP(filters.minPrice)} – ${formatCLP(filters.maxPrice)}`, { minPrice: '', maxPrice: '' }],
+    [filters.inStockOnly && 'En stock', { inStockOnly: false }],
+  ].filter(([texto]) => texto);
+
+  const recientes = vistos.map((sku) => productos.find((p) => p.sku === sku)).filter(Boolean).slice(0, 4);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="relative max-w-2xl mx-auto mb-8">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-8">
+      <div className="relative mb-4">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" aria-hidden="true" />
         <input
           type="search"
           aria-label="Buscar en el catálogo"
           placeholder="Buscar por nombre, SKU, modelo..."
           value={filters.searchQuery}
           onChange={(e) => updateFilter('searchQuery', e.target.value)}
-          className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="field pl-12 py-3 text-base"
         />
       </div>
 
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10">
+      <div className="scroll-x flex gap-2 overflow-x-auto pb-1 mb-6">
         {[{ name: '', label: 'Todos' }, ...PESTANAS].map((c) => (
           <button
             key={c.name}
             type="button"
             onClick={() => updateFilter('selectedCategory', c.name)}
             aria-pressed={filters.selectedCategory === c.name}
-            className={`pb-1 border-b-2 font-medium transition-colors ${filters.selectedCategory === c.name ? 'text-primary border-primary' : 'text-gray-500 border-transparent hover:text-primary'}`}
+            className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition active:scale-95 ${filters.selectedCategory === c.name ? 'bg-primary border-primary text-white shadow' : 'border-gray-200 text-gray-600 hover:border-primary hover:text-primary'}`}
           >
             {c.label ?? c.name}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
-        <FilterSidebar {...sidebarProps} />
-        <AnimatePresence>
-          {filtrosAbiertos && (
-            <FilterSidebar {...sidebarProps} isMobileOpen onMobileClose={() => setFiltrosAbiertos(false)} />
-          )}
-        </AnimatePresence>
+      <div className="flex gap-8 items-start">
+        <aside aria-label="Filtros" className="hidden lg:block w-64 shrink-0 rounded-xl border border-gray-200 p-4 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-bold text-gray-900">Filtros</h2>
+            {activeFiltersCount > 0 && (
+              <button type="button" onClick={limpiar} className="flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+                <RotateCcw className="w-3 h-3" /> Limpiar
+              </button>
+            )}
+          </div>
+          <FilterPanel {...panel} />
+        </aside>
 
-        <div className="flex-1 min-w-0 w-full">
-          <div className="lg:hidden mb-4">
-            <Button variant="outline" icon={<Filter className="w-4 h-4" />} onClick={() => setFiltrosAbiertos(true)} className="w-full">
-              Filtros{activeFiltersCount > 0 && ` (${activeFiltersCount})`}
-            </Button>
+        <div id="resultados" className="flex-1 min-w-0 scroll-mt-32">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <button type="button" onClick={() => setFiltrosAbiertos(true)} className="btn-outline lg:hidden">
+              <SlidersHorizontal className="w-4 h-4" /> Filtros{activeFiltersCount > 0 && ` (${activeFiltersCount})`}
+            </button>
+            <p className="hidden lg:block text-sm text-gray-600" role="status">
+              <strong className="text-gray-900">{filteredProducts.length}</strong> {filteredProducts.length === 1 ? 'producto' : 'productos'}
+            </p>
+            <div className="w-52">
+              <Dropdown value={filters.sortBy} onChange={(v) => updateFilter('sortBy', v)} options={sortOptions} clearable={false} aria-label="Ordenar por" />
+            </div>
           </div>
 
           {chips.length > 0 && (
             <div className="mb-4 flex flex-wrap gap-2">
-              {chips.map(([key, texto]) => (
-                <button key={key} type="button" onClick={() => updateFilter(key, '')} className="inline-flex items-center gap-1 px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full hover:bg-red-200">
-                  {texto} <X className="w-3 h-3" aria-label="Quitar filtro" />
+              {chips.map(([texto, cambios]) => (
+                <button key={texto} type="button" onClick={() => updateFilters(cambios)} aria-label={`Quitar filtro ${texto}`} className="animate-pop inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-red-800 text-sm rounded-full hover:bg-red-100">
+                  {texto} <X className="w-3 h-3" />
                 </button>
               ))}
             </div>
           )}
 
-          <div className="mb-6">
-            <SortControls sortBy={filters.sortBy} onSortChange={(v) => updateFilter('sortBy', v)} totalProducts={filteredProducts.length} />
-          </div>
-
           {error ? (
             <p className="text-center py-16 text-gray-600">No pudimos cargar los productos. Recarga la página.</p>
           ) : (
-            <ProductGrid products={filteredProducts} isLoading={cargando} page={page} onPageChange={setPage} />
+            <ProductGrid products={filteredProducts} isLoading={cargando} page={page} onPageChange={setPage} onReset={resetFilters} />
           )}
         </div>
       </div>
+
+      <ProductStrip titulo="Vistos recientemente" productos={recientes} />
+
+      <Drawer
+        open={filtrosAbiertos}
+        onClose={() => setFiltrosAbiertos(false)}
+        titulo="Filtros"
+        side="bottom"
+        footer={(
+          <div className="flex gap-3">
+            <button type="button" onClick={limpiar} disabled={activeFiltersCount === 0} className="btn-outline">Limpiar</button>
+            <button type="button" onClick={() => setFiltrosAbiertos(false)} className="btn-primary flex-1">
+              Ver {filteredProducts.length} productos
+            </button>
+          </div>
+        )}
+      >
+        <div className="pb-40"><FilterPanel {...panel} /></div>
+      </Drawer>
     </div>
   );
 }

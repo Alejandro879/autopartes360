@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { getProductos } from '../services/catalogo';
+import { getProductos, productosCargados } from '../services/catalogo';
 
 const VACIO = [];
 
 export function useCatalogo() {
-  const [estado, setEstado] = useState({ productos: VACIO, cargando: true, error: null });
+  const [estado, setEstado] = useState(() => {
+    const listos = productosCargados();
+    return { productos: listos ?? VACIO, cargando: !listos, error: null };
+  });
 
   useEffect(() => {
     let activo = true;

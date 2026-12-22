@@ -114,3 +114,80 @@ html {
   }
 }
 
+
+/* Estilos comunes de formularios, botones y tarjetas */
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-red-700; }
+  .btn-dark { @apply btn bg-gray-900 text-white hover:bg-primary; }
+  .btn-outline { @apply btn border border-gray-300 bg-white text-gray-800 hover:border-primary hover:text-primary; }
+}
+
+:focus-visible {
+  outline: 2px solid #E53935;
+  outline-offset: 2px;
+}
+
+.range-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.range-thumb::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #E53935;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  cursor: grab;
+}
+.range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #E53935;
+  cursor: grab;
+}
+
+.scroll-x {
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96); }
+}
+@keyframes bump {
+  50% { transform: scale(1.35); }
+}
+/* backwards: al terminar no queda transform que altere elementos fijos */
+.animate-rise { animation: rise 0.45s ease-out backwards; }
+.animate-pop { animation: pop 0.16s ease-out backwards; }
+.animate-bump { animation: bump 0.4s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -4,7 +4,7 @@ import PageBanner from '../components/PageBanner';
 import PageMeta from '../components/PageMeta';
 import { DIRECCION, EMAIL, MAPA_URL, TELEFONO, WHATSAPP, whatsappUrl } from '../config';
 
-const campo = 'w-full border border-gray-300 rounded-lg px-4 py-2.5 mt-1 focus:outline-none focus:ring-2 focus:ring-primary';
+const campo = 'field mt-1';
 
 export default function Contact() {
   const [form, setForm] = useState({ nombre: '', vehiculo: '', mensaje: '' });
@@ -30,7 +30,7 @@ export default function Contact() {
     <>
       <PageMeta titulo="Contacto" descripcion={`Contáctanos por WhatsApp o visítanos en ${DIRECCION}.`} />
       <PageBanner titulo="Contacto" migas={[{ texto: 'Contacto' }]} />
-      <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div className="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="space-y-6">
           {datos.map(([icono, titulo, valor]) => (
             <div key={titulo} className="flex gap-4">
@@ -54,7 +54,7 @@ export default function Contact() {
           <label className="block text-sm font-medium text-gray-700">Mensaje
             <textarea required rows="4" value={form.mensaje} onChange={set('mensaje')} className={campo} />
           </label>
-          <button type="submit" className="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-black text-white py-3 rounded-lg font-semibold transition-colors">
+          <button type="submit" className="btn-primary w-full py-3">
             <Send className="w-4 h-4" /> Enviar por WhatsApp
           </button>
         </form>

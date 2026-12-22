@@ -85,7 +85,7 @@ const Footer = () => {
               <Instagram size={20} />
             </a>
             <ul className="space-y-2 text-sm text-gray-400">
-              {[['/catalogo', 'Catálogo'], ['/marcas', 'Marcas'], ['/nosotros', 'Nosotros'], ['/contacto', 'Contacto'], ['/carrito', 'Carrito']].map(([to, texto]) => (
+              {[['/catalogo', 'Catálogo'], ['/marcas', 'Marcas'], ['/nosotros', 'Nosotros'], ['/contacto', 'Contacto'], ['/carrito', 'Carrito'], ['/pedidos', 'Mis pedidos'], ['/favoritos', 'Favoritos']].map(([to, texto]) => (
                 <li key={to}><Link to={to} className="hover:text-primary">{texto}</Link></li>
               ))}
             </ul>

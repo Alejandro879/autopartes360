@@ -1,110 +1,149 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ShoppingCart, Phone, Menu, X } from 'lucide-react';
-// eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, ClipboardList, Heart, Menu, Phone, ShoppingCart } from 'lucide-react';
 import SearchBox from './SearchBox';
+import Drawer from './ui/Drawer';
 import { useCart } from '../context/CartContext';
+import { useFavoritos } from '../hooks/useStore';
 import { MARCAS, whatsappUrl } from '../config';
 
 const ENLACES = [
   ['/', 'Inicio'],
-  ['/catalogo', 'Catálogo Completo'],
-  ['/marcas', 'Marcas'],
+  ['/catalogo', 'Catálogo'],
   ['/nosotros', 'Nosotros'],
   ['/contacto', 'Contacto'],
 ];
 
-const Header = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { unidades } = useCart();
-  const cerrarMenu = () => setMobileMenuOpen(false);
-  const enlace = 'text-gray-700 hover:text-primary transition-colors font-medium text-sm';
+const claseEnlace = ({ isActive }) =>
+  `relative py-2 text-sm font-medium transition-colors after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-primary after:transition-all ${isActive ? 'text-primary after:w-full' : 'text-gray-700 hover:text-primary after:w-0 hover:after:w-full'}`;
+
+function MarcasMenu() {
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  const [ruta, setRuta] = useState(pathname);
+
+  // Al navegar se cierra el menú
+  if (ruta !== pathname) {
+    setRuta(pathname);
+    setAbierto(false);
+  }
+
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const fuera = (e) => !ref.current.contains(e.target) && setAbierto(false);
+    const escape = (e) => e.key === 'Escape' && setAbierto(false);
+    document.addEventListener('pointerdown', fuera);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', fuera);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [abierto]);
 
   return (
-    <header className="bg-white shadow-sm relative z-40">
-      <div className="bg-gray-100 border-b border-gray-200">
-        <div className="container mx-auto px-4 py-2">
-          <div className="flex justify-between items-center text-xs md:text-sm text-gray-600">
-            <span className="hidden md:inline">Bienvenido a Autopartes360</span>
-            <span className="font-medium text-center md:text-right w-full md:w-auto">🚚 Envíos gratis sobre CLP $100.000</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 py-3 md:py-4 relative z-50">
-        <div className="flex items-center justify-between gap-2 md:gap-8">
-          <Link to="/" onClick={cerrarMenu}>
-            <img src="/logo.png" alt="Autopartes360" className="md:w-32 w-24 object-contain" />
-          </Link>
-
-          <div className="hidden md:block flex-1 max-w-2xl">
-            <SearchBox />
-          </div>
-
-          <div className="flex items-center gap-3 md:gap-6">
-            <Link to="/carrito" onClick={cerrarMenu} className="relative hover:text-primary transition-colors" aria-label={`Carrito, ${unidades} productos`}>
-              <ShoppingCart size={24} />
-              {unidades > 0 && (
-                <span className="absolute -top-2 -right-3 bg-primary text-white text-xs font-bold rounded-full min-w-[1.25rem] h-5 px-1 flex items-center justify-center">{unidades}</span>
-              )}
-            </Link>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"
-              className="bg-green-500 hover:bg-green-600 text-white px-3 py-2 md:px-4 md:py-2.5 rounded-lg flex items-center gap-2 transition-colors font-medium text-sm">
-              <Phone size={18} />
-              <span className="hidden md:inline">WhatsApp</span>
-            </a>
-            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menú" aria-expanded={mobileMenuOpen}
-              className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-
-        <div className="md:hidden mt-3">
-          <SearchBox />
-        </div>
-      </div>
-
-      <nav className="border-t border-gray-200 bg-gray-50">
-        <div className="container mx-auto px-4 py-3">
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="md:hidden overflow-hidden mb-4 pb-2 border-b border-gray-200"
-              >
-                <div className="flex flex-col">
-                  {ENLACES.map(([to, texto]) => (
-                    <Link key={to} to={to} onClick={cerrarMenu} className={`${enlace} py-3`}>{texto}</Link>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <div className="hidden md:flex items-center justify-center gap-6 mb-4">
-            {ENLACES.map(([to, texto]) => (
-              <Link key={to} to={to} className={enlace}>{texto}</Link>
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}
+        className={`flex items-center gap-1 py-2 text-sm font-medium hover:text-primary ${pathname.startsWith('/marcas') || abierto ? 'text-primary' : 'text-gray-700'}`}>
+        Marcas <ChevronDown className={`w-4 h-4 transition-transform ${abierto ? 'rotate-180' : ''}`} />
+      </button>
+      {abierto && (
+        <div className="absolute right-0 top-full mt-2 w-80 rounded-xl border border-gray-200 bg-white p-3 shadow-xl animate-pop">
+          <div className="grid grid-cols-3 gap-2">
+            {MARCAS.map((m) => (
+              <Link key={m.nombre} to={`/marcas/${m.nombre.toLowerCase()}`} onClick={() => setAbierto(false)} className="rounded-lg border border-gray-100 p-2 hover:border-primary">
+                <img src={m.logo} alt={m.nombre} className="w-full h-12 object-contain" />
+              </Link>
             ))}
           </div>
+          <Link to="/marcas" onClick={() => setAbierto(false)} className="block text-center text-sm font-semibold text-primary mt-3">Ver todas las marcas</Link>
+        </div>
+      )}
+    </div>
+  );
+}
 
-          <div className="space-y-2">
-            <p className="text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Nuestras Marcas</p>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3 max-w-5xl mx-auto">
-              {MARCAS.map((marca) => (
-                <Link key={marca.nombre} to={`/marcas/${marca.nombre.toLowerCase()}`} onClick={cerrarMenu}
-                  className="bg-white border border-gray-200 hover:border-primary rounded-lg py-2 md:py-3 px-2 transition-colors">
-                  <img src={marca.logo} alt={marca.nombre} className="w-full h-12 md:h-20 object-contain" />
-                </Link>
-              ))}
+function Contador({ valor }) {
+  if (!valor) return null;
+  return (
+    <span key={valor} className="animate-bump absolute -top-0.5 -right-0.5 bg-primary text-white text-[11px] font-bold rounded-full min-w-[1.15rem] h-[1.15rem] px-1 flex items-center justify-center">{valor}</span>
+  );
+}
+
+const Header = () => {
+  const [menu, setMenu] = useState(false);
+  const { unidades, abrir } = useCart();
+  const { favoritos } = useFavoritos();
+  const icono = 'relative p-2 rounded-lg text-gray-700 hover:text-primary hover:bg-gray-100 transition';
+  const cerrarMenu = () => setMenu(false);
+
+  return (
+    <>
+      <p className="bg-gray-100 border-b border-gray-200 text-center text-xs text-gray-600 py-1.5 px-4">
+        🚚 Envíos gratis sobre CLP $100.000
+      </p>
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex items-center gap-2 lg:gap-6 h-16">
+            <button type="button" onClick={() => setMenu(true)} aria-label="Abrir menú" className={`${icono} lg:hidden`}>
+              <Menu size={24} />
+            </button>
+            <Link to="/" className="shrink-0">
+              <img src="/logo.png" alt="Autopartes360" className="h-9 md:h-11 w-auto" />
+            </Link>
+
+            <div className="hidden md:block flex-1 min-w-0">
+              <SearchBox />
+            </div>
+
+            <nav aria-label="Principal" className="hidden lg:flex items-center gap-5">
+              {ENLACES.slice(0, 2).map(([to, texto]) => <NavLink key={to} to={to} end={to === '/'} className={claseEnlace}>{texto}</NavLink>)}
+              <MarcasMenu />
+              {ENLACES.slice(2).map(([to, texto]) => <NavLink key={to} to={to} className={claseEnlace}>{texto}</NavLink>)}
+            </nav>
+
+            <div className="flex items-center gap-0.5 sm:gap-1 ml-auto">
+              <Link to="/pedidos" aria-label="Mis pedidos" title="Mis pedidos" className={`${icono} hidden sm:block`}>
+                <ClipboardList size={22} />
+              </Link>
+              <Link to="/favoritos" aria-label={`Favoritos, ${favoritos.length}`} title="Favoritos" className={icono}>
+                <Heart size={22} />
+                <Contador valor={favoritos.length} />
+              </Link>
+              <button type="button" onClick={abrir} aria-label={`Carrito, ${unidades} productos`} className={icono}>
+                <ShoppingCart size={22} />
+                <Contador valor={unidades} />
+              </button>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"
+                className="ml-1 bg-green-500 hover:bg-green-600 text-white p-2.5 rounded-lg transition">
+                <Phone size={18} />
+              </a>
             </div>
           </div>
+          <div className="md:hidden pb-2.5">
+            <SearchBox />
+          </div>
         </div>
-      </nav>
-    </header>
+      </header>
+
+      <Drawer open={menu} onClose={cerrarMenu} titulo="Menú" side="left">
+        <nav className="flex flex-col">
+          {[...ENLACES, ['/marcas', 'Marcas'], ['/pedidos', 'Mis pedidos'], ['/favoritos', 'Favoritos']].map(([to, texto]) => (
+            <NavLink key={to} to={to} end={to === '/'} onClick={cerrarMenu}
+              className={({ isActive }) => `py-3 border-b border-gray-100 font-medium ${isActive ? 'text-primary' : 'text-gray-800'}`}>
+              {texto}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="grid grid-cols-3 gap-2 mt-5">
+          {MARCAS.map((m) => (
+            <Link key={m.nombre} to={`/marcas/${m.nombre.toLowerCase()}`} onClick={cerrarMenu} className="rounded-lg border border-gray-200 p-2">
+              <img src={m.logo} alt={m.nombre} className="w-full h-10 object-contain" />
+            </Link>
+          ))}
+        </div>
+      </Drawer>
+    </>
   );
 };
 
