@@ -6,6 +6,13 @@ export const MAPA_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8
 export const INSTAGRAM_URL = 'https://www.instagram.com/autopartes360.cl/';
 export const IMAGENES_URL = import.meta.env.VITE_IMAGES_URL || 'https://backend.drivy.sariely.com';
 
+// Horario publicado en la ficha de Google del negocio
+export const HORARIO = [
+  ['Lunes a viernes', '10:00 a 18:00'],
+  ['Sábado', '10:00 a 15:30'],
+  ['Domingo', 'Cerrado'],
+];
+
 export const MARCAS = [
   { nombre: 'CHEVROLET', logo: '/marcas/negro/chevrolet.png' },
   { nombre: 'CHERY', logo: '/marcas/negro/chery.png' },

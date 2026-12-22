@@ -48,11 +48,11 @@ function MarcasMenu() {
         Marcas <ChevronDown className={`w-4 h-4 transition-transform ${abierto ? 'rotate-180' : ''}`} />
       </button>
       {abierto && (
-        <div className="absolute right-0 top-full mt-2 w-80 rounded-xl border border-gray-200 bg-white p-3 shadow-xl animate-pop">
+        <div className="absolute right-0 top-full mt-2 w-[30rem] rounded-xl border border-gray-200 bg-white p-3 shadow-xl animate-pop">
           <div className="grid grid-cols-3 gap-2">
             {MARCAS.map((m) => (
               <Link key={m.nombre} to={`/marcas/${m.nombre.toLowerCase()}`} onClick={() => setAbierto(false)} className="rounded-lg border border-gray-100 p-2 hover:border-primary">
-                <img src={m.logo} alt={m.nombre} className="w-full h-12 object-contain" />
+                <img src={m.logo} alt={m.nombre} className="w-full h-20 object-contain" />
               </Link>
             ))}
           </div>
@@ -138,7 +138,7 @@ const Header = () => {
         <div className="grid grid-cols-3 gap-2 mt-5">
           {MARCAS.map((m) => (
             <Link key={m.nombre} to={`/marcas/${m.nombre.toLowerCase()}`} onClick={cerrarMenu} className="rounded-lg border border-gray-200 p-2">
-              <img src={m.logo} alt={m.nombre} className="w-full h-10 object-contain" />
+              <img src={m.logo} alt={m.nombre} className="w-full h-14 object-contain" />
             </Link>
           ))}
         </div>

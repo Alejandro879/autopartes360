@@ -32,7 +32,7 @@ const Categories = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 max-w-6xl mx-auto">
           {categories.map((category, index) => (
             <motion.div
               key={category.name}
@@ -45,7 +45,7 @@ const Categories = () => {
             >
               <Link to={`/catalogo?categoria=${category.categoria}`} className='block'>
               <motion.div
-                className={` rounded-xl md:rounded-2xl p-4 md:p-8 text-center transition-all duration-300 hover:shadow-lg`}
+                className={` rounded-xl md:rounded-2xl p-3 md:p-6 text-center transition-all duration-300 hover:shadow-lg`}
                 whileHover={{ scale: 1.05 }}
               >
                 <motion.div
@@ -57,12 +57,12 @@ const Categories = () => {
                     src={category.iconurl}
                     alt={category.name}
                     loading="lazy"
-                    width="48"
-                    height="48"
-                    className="mx-auto w-10 h-10 md:w-12 md:h-12"
+                    width="144"
+                    height="144"
+                    className="mx-auto w-24 h-24 md:w-36 md:h-36 object-contain"
                   />
                 </motion.div>
-                <h3 className="text-gray-800 font-semibold text-xs md:text-sm">
+                <h3 className="text-gray-800 font-semibold text-sm md:text-lg">
                   {category.name}
                 </h3>
               </motion.div>
