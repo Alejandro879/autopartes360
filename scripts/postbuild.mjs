@@ -24,11 +24,17 @@ for (const ruta of [...rutas.filter((r) => r !== '/'), '/carrito', '/pedidos', '
   // /marcas también es una carpeta de imágenes, así que necesita su index.html
   guardar(ruta === '/marcas' ? 'marcas/index.html' : `${ruta.slice(1)}.html`, html);
 }
-// Regalo: título propio al compartir el enlace y sin indexar
-guardar('regalo.html', base
-  .replace(/<title>.*?<\/title>/, '<title>Un regalo para ustedes 🎁</title>')
-  .replace(/(<meta property="og:title" content=")[^"]*"/, '$1Un regalo para ustedes 🎁"')
-  .replace(/(<meta name="robots" content=")[^"]*"/, '$1noindex, nofollow"')
-  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${SITIO}/regalo"`));
+// Regalo: título, mensaje e imagen propios al compartir el enlace, y sin indexar
+const TITULO_REGALO = 'Un regalo para ustedes 🎁';
+const TEXTO_REGALO = 'Feliz Navidad, Albimar y Yehison. Con cariño, Luis Alejandro.';
+const regalo = [
+  [/(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"/g, TITULO_REGALO],
+  [/(<meta (?:(?:property|name)="(?:og|twitter):description"|name="description") content=")[^"]*"/g, TEXTO_REGALO],
+  [/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*"/g, `${SITIO}/og-regalo.jpg`],
+  [/(<meta (?:property|name)="(?:og|twitter):url" content=")[^"]*"/g, `${SITIO}/regalo`],
+  [/(<link rel="canonical" href=")[^"]*"/g, `${SITIO}/regalo`],
+  [/(<meta name="robots" content=")[^"]*"/g, 'noindex, nofollow'],
+].reduce((html, [patron, valor]) => html.replace(patron, `$1${valor}"`), base);
+guardar('regalo.html', regalo.replace(/<title>.*?<\/title>/, `<title>${TITULO_REGALO}</title>`));
 guardar('404.html', base);
 console.log(`${rutas.length} rutas generadas`);
