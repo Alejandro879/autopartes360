@@ -9,6 +9,17 @@
   color-scheme: only light;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+  }
+
+  html,
+  body {
+    background-color: #fff;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
