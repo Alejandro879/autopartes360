@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { MotionConfig, motion } from 'framer-motion';
 import CartDrawer from './components/cart/CartDrawer';
@@ -16,6 +16,9 @@ import { Brands, Brand } from './pages/Brands';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Legal from './pages/Legal';
+
+// Presentación navideña en /regalo: se carga aparte y sin la cabecera de la tienda
+const Regalo = lazy(() => import('./pages/Regalo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -48,21 +51,35 @@ function Paginas() {
   );
 }
 
+function Tienda() {
+  const { pathname } = useLocation();
+  if (pathname === '/regalo') {
+    return (
+      <Suspense fallback={null}>
+        <Regalo />
+      </Suspense>
+    );
+  }
+  return (
+    <CartProvider>
+      <ScrollToTop />
+      <div className="min-h-screen bg-white flex flex-col">
+        <Header />
+        <main className="flex-1">
+          <Paginas />
+        </main>
+        <Footer />
+      </div>
+      <CartDrawer />
+    </CartProvider>
+  );
+}
+
 function App() {
   return (
       <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <CartProvider>
-          <ScrollToTop />
-          <div className="min-h-screen bg-white flex flex-col">
-            <Header />
-            <main className="flex-1">
-              <Paginas />
-            </main>
-            <Footer />
-          </div>
-          <CartDrawer />
-        </CartProvider>
+        <Tienda />
       </BrowserRouter>
     </MotionConfig>
   );

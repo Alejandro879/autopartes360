@@ -89,7 +89,7 @@ const Header = () => {
               <Menu size={24} />
             </button>
             <Link to="/" className="shrink-0">
-              <img src="/logo.png" alt="Autopartes360" className="h-9 md:h-11 w-auto" />
+              <img src="/logo-transparente.png" alt="Autopartes360" className="h-9 md:h-11 w-auto" />
             </Link>
 
             <div className="hidden md:block flex-1 min-w-0">

@@ -24,5 +24,11 @@ for (const ruta of [...rutas.filter((r) => r !== '/'), '/carrito', '/pedidos', '
   // /marcas también es una carpeta de imágenes, así que necesita su index.html
   guardar(ruta === '/marcas' ? 'marcas/index.html' : `${ruta.slice(1)}.html`, html);
 }
+// Regalo: título propio al compartir el enlace y sin indexar
+guardar('regalo.html', base
+  .replace(/<title>.*?<\/title>/, '<title>Un regalo para ustedes 🎁</title>')
+  .replace(/(<meta property="og:title" content=")[^"]*"/, '$1Un regalo para ustedes 🎁"')
+  .replace(/(<meta name="robots" content=")[^"]*"/, '$1noindex, nofollow"')
+  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${SITIO}/regalo"`));
 guardar('404.html', base);
 console.log(`${rutas.length} rutas generadas`);
