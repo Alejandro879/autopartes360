@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { BLANCO, NEGRO, ROJO } from './colores';
+import { sonarCuadro } from './sonido';
 
 // Réplica cuadro a cuadro (30 fps) del video de referencia, sobre un lienzo de 720x1280.
 // Las posiciones del punto están medidas en el video: [x, y, radio mayor, radio menor, ángulo].
 const FPS = 30;
-const FIN = 350;
+export const FIN = 350;
+export const DURACION_INTRO = (FIN / 30) * 1000;
 
 const REBOTE = [
   ...Array(6).fill([93, 507, 39, 16, 54]),
@@ -133,22 +135,26 @@ function Logo({ f }) {
   );
 }
 
-export default function Intro({ onFin }) {
+export default function Intro({ onFin, pausa }) {
   const [f, setF] = useState(0);
   const fin = useRef(onFin);
   useEffect(() => { fin.current = onFin; }, [onFin]);
+  const detenido = useRef(pausa);
+  useEffect(() => { detenido.current = pausa; }, [pausa]);
 
   useEffect(() => {
     let raf;
     let previo;
     let tiempo = 0;
     let cancelado = false;
+    let sonado = 0;
     const paso = (ahora) => {
       // Se acota el salto para que no se pierdan escenas si la pestaña se congela
-      tiempo += Math.min(100, ahora - (previo ?? ahora));
+      if (!detenido.current) tiempo += Math.min(100, ahora - (previo ?? ahora));
       previo = ahora;
       const cuadro = Math.floor((tiempo / 1000) * FPS);
       if (cuadro >= FIN) return fin.current();
+      while (sonado < cuadro) sonarCuadro((sonado += 1));
       setF(cuadro);
       raf = requestAnimationFrame(paso);
     };

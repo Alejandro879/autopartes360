@@ -184,7 +184,7 @@ function Confianza() {
 const CHAT = [
   ['cliente', '¿Tienen pastillas de freno para un MG ZS 2020?', 0.8],
   ['ia', '¡Hola! Sí, te ayudo. ¿Las buscas delanteras o traseras?', 2.1],
-  ['cliente', 'Delanteras 🙌', 3.3],
+  ['cliente', 'Delanteras', 3.3],
   ['ia', 'Perfecto. Dejo tu pedido listo para que lo confirmen por WhatsApp.', 4.5],
 ];
 
