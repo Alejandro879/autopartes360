@@ -106,7 +106,7 @@ function Dedicatoria({ onRepetir }) {
       </motion.p>
       <motion.p {...linea(2.6)} className="text-sm text-gray-400 sm:text-base">Con cariño, Luis Alejandro</motion.p>
       <motion.div {...linea(3.2)} className="relative flex flex-col items-center gap-4">
-        <Link to="/" className="rounded-md px-8 py-3.5 text-base font-semibold text-white transition-[filter] hover:brightness-90" style={{ background: ROJO }}>
+        <Link to="/catalogo" className="rounded-md px-8 py-3.5 text-base font-semibold text-white transition-[filter] hover:brightness-90" style={{ background: ROJO }}>
           Ver la página
         </Link>
         <button type="button" onClick={onRepetir} className="text-sm text-gray-400 underline">Ver de nuevo</button>
